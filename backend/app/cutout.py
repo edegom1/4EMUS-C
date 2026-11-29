@@ -26,7 +26,7 @@ def _session():
     return _sess
 
 
-def make_cutout(src: Path, out: Path, keep_top_frac: float = 0.62, feather_frac: float = 0.12) -> Path:
+def make_cutout(src: Path, out: Path, keep_top_frac: float = 0.62, feather_frac: float = 0.12, trim: bool = False) -> Path:
     """Cut the character out of `src`, keep the top part (drops baked-in name text / smoke at the bottom)
     and feather the bottom edge so the bust melts into any background."""
     from PIL import Image
@@ -48,5 +48,8 @@ def make_cutout(src: Path, out: Path, keep_top_frac: float = 0.62, feather_frac:
     m = m * ramp[:, None]
     rgba = np.dstack([np.array(im), m.astype(np.uint8)])[:cut_y]
     out.parent.mkdir(parents=True, exist_ok=True)
-    Image.fromarray(rgba).save(out)
+    img = Image.fromarray(rgba)
+    if trim and img.getchannel("A").getbbox():
+        img = img.crop(img.getchannel("A").point(lambda v: 255 if v > 24 else 0).getbbox())
+    img.save(out)
     return out

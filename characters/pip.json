@@ -1,0 +1,15 @@
+{
+ "id": "pip",
+ "kind": "story",
+ "fictional": true,
+ "name": "Pip",
+ "gen_prompt": "a small boy with a big yellow knit beanie, red scarf, grey coat with rolled sleeves and white sneakers, full body children's animation character, standing, front view, head to toe visible, simple clean shapes, soft shading, smooth outlines, pastel colors, plain white background",
+ "chosen_candidate": 2,
+ "reference_images": [
+  "characters/pip/body.png"
+ ],
+ "consistency_rules": [
+  "her sahnede aynı kesit görsel kullanılır",
+  "kıyafet ve renkler değişmez"
+ ]
+}

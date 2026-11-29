@@ -32,6 +32,8 @@ def _roles(shots: list[dict]) -> list[str]:
 
 
 def build_storyboard(project: dict, style: dict, shots: list[dict], analysis: dict, face_policy: str) -> list[dict]:
+    if style.get("mode") == "sequence":
+        return _sequence_storyboard(project, style, shots, analysis)
     roles = _roles(shots)
     by_role: dict[str, list[dict]] = {}
     for b in style["beats"]:
@@ -80,3 +82,46 @@ def storyboard_markdown(project: dict, style: dict, sb: list[dict]) -> str:
         L += [f"### Sahne {s['n']} ({s['role']})", f"**Görsel:** {s['image_prompt'] or '(başlık görseli: sanatçı referansı + şarkı adı)'}",
               f"**Hareket:** {s['video_prompt']}", ""]
     return "\n".join(L)
+
+
+def _sequence_storyboard(project, style, shots, analysis):
+    """Song-independent story told in order: shot i -> beat floor(i/n*len). Repeats of a beat get a new plate seed and
+    mirrored actor paths so the same story moment never looks identical twice."""
+    beats = style["beats"]
+    body = shots[1:]
+    suffix = style.get("plate_suffix", "")
+    fx0 = style.get("fx", {})
+    sb, seen = [], {}
+    for n, s in enumerate(shots, start=1):
+        title = n == 1
+        high = s["level"] == "high"
+        fx = {"zoom": 1.0, "blur": 0, "grain": fx0.get("grain", 0.1), "speed": 1.0, "grade": style.get("grade", "none"),
+              "transition": fx0.get("transition", "fade"), "particles": False,
+              "punch": (0.012 if high else 0) if not title else 0, "glow": 0.15 if not title else 0}
+        if title:
+            fx.update(grade="film", grain=0.2, glow=0)
+            beat, rep = None, 0
+        else:
+            bi = min(int((n - 2) / max(1, len(body)) * len(beats)), len(beats) - 1)
+            beat, rep = beats[bi], seen.get(bi, 0)
+            seen[bi] = rep + 1
+        actors = []
+        if beat:
+            for a in beat.get("actors", []):
+                a = dict(a)
+                if rep % 2 == 1:
+                    a["x0"], a["x1"] = a.get("x1", a["x0"]), a["x0"]
+                    if "x1" not in a:
+                        a["x1"] = a["x0"]
+                actors.append(a)
+        plate = "" if title else f"{beat['plate']}, {suffix}".strip(", ")
+        sb.append({"n": n, "start": s["start"], "end": s["end"], "section": s["section"], "level": s["level"],
+                   "role": "title" if title else beat["id"], "intensity": round(float(s["energy"]), 2), "character": project["artist"],
+                   "act": "Başlık" if title else beat["id"], "beat": "title card" if title else beat["id"],
+                   "location": "title card" if title else beat["location"], "camera_angle": "n/a",
+                   "camera_motion": "slow push-in" if title else beat.get("camera", "slow push-in"), "character_motion": "", "expression": "",
+                   "lighting": style.get("continuity", ""), "lyric": "", "sung": False, "image_prompt": plate,
+                   "video_prompt": "", "plate_prompt": plate, "image_key": "title" if title else None, "cutout": False,
+                   "cutout_pos": 0.5, "cutout_scale": 0.8, "face_visible": bool(title), "actors": actors, "retry": rep,
+                   "effects": fx, "status": {"image": "none", "video": "none", "lipsync": "n/a", "clip": "none"}, "assets": {}, "version": 1})
+    return sb

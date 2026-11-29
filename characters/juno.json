@@ -1,0 +1,15 @@
+{
+ "id": "juno",
+ "kind": "story",
+ "fictional": true,
+ "name": "Juno",
+ "gen_prompt": "a cheerful young girl with short orange hair, green sweater, blue overalls and red shoes, full body children's animation character, standing, front view, head to toe visible, simple clean shapes, soft shading, smooth outlines, pastel colors, plain white background",
+ "chosen_candidate": 1,
+ "reference_images": [
+  "characters/juno/body.png"
+ ],
+ "consistency_rules": [
+  "her sahnede aynı kesit görsel kullanılır",
+  "kıyafet ve renkler değişmez"
+ ]
+}

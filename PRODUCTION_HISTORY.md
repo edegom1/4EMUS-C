@@ -41,3 +41,8 @@ Edo'nun yüzü yalnızca açılış başlık görselinde (şarkı adıyla); sonr
 
 ## Oturum 5 — stil referansı ekran görüntüleri
 Kullanıcı 3 ekran görüntüsü verdi (stilize 3B kısa film). `storybook-3d-street` stil şablonu yazıldı; 15 sn test klibi CLI ile baştan sona üretildi (`make test-clip` akışı): önizleme QC → 1080p QC geçti. Sonuç: pastel renkli masalsı sokak plakaları + kamera/efekt; ifadeli karakter animasyonu yok.
+
+## Oturum 6 — şarkıdan bağımsız çizgi karakterli arka plan klibi
+İstek: şarkı çalarken arkada izlenecek, çizgi karakterli, şarkıdan bağımsız klip; dudak hareketi gerekmiyor.
+Yapılan: özgün kadro (Juno, Pip, Ollie + kırmızı uçurtma) SD1.5 ile üretilip bir kez kesildi (`characters/<id>/body.png`, proplar `characters/props/`); LocalCutout çok aktörlü hareket (yürü/zıpla/eğil/uç/nefes, vuruşa göre adım, gölge); `story.py` sıra modu; `templates/styles/cartoon-street-story.json` ("Uçurtma Günü"). 15 sn test (kapı) → tam şarkı (22 sahne, 176.08 sn) CLI ile üretildi; önizleme+1080p QC geçti (kesimlerin 21/21i vuruşa ±60 ms).
+Sınırlar: karakterler kesit animasyonu (kaymalı/zıplayan 2B), el-kol/yüz oyunculuğu yok; üç karakterin çizim stili birbirinden biraz farklı; yüz kuralı plan düzeyinde garanti (dedektör stilize yüzü bulamıyor); Edo yalnızca başlıkta.

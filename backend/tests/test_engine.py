@@ -71,3 +71,27 @@ def test_hardware_profile_is_honest():
     assert h["profile"] in ("cpu-only", "gpu-24gb", "gpu-48gb")
     if not h["gpu"]:
         assert h["profile"] == "cpu-only" and "lip sync" in " ".join(h["capabilities"]["does_not_work"])
+
+
+def test_sequence_story_is_in_order_and_mirrors_repeats():
+    a = _analysis(dur=120.0)
+    st = story.load_style("cartoon-street-story")
+    shots = cutplan.plan(a, st["cut_bars"])
+    sb = story.build_storyboard({"artist": "edo-demir", "title": "T"}, st, shots, a, "title-only")
+    order = [b["id"] for b in st["beats"]]
+    idx = [order.index(s["role"]) for s in sb[1:]]
+    assert idx == sorted(idx) and idx[0] == 0 and idx[-1] == len(order) - 1      # the story is told in order, start to finish
+    assert sb[0]["face_visible"] and not any(s["face_visible"] for s in sb[1:])
+    dup = [i for i in range(1, len(idx)) if idx[i] == idx[i - 1]]
+    assert dup and any(sb[i + 1]["retry"] > 0 for i in dup)                        # repeats get a new plate seed
+
+
+def test_cast_files_and_actor_motion():
+    from app.providers.local_cutout import LocalCutout
+    for cid in ("juno", "pip", "ollie"):
+        assert (ROOT / "characters" / cid / "body.png").exists()
+    assert (ROOT / "characters" / "props" / "kite.png").exists()
+    x, y, ang = LocalCutout._motion({"motion": "walk", "x0": 0.1, "x1": 0.8}, 8.0, 120, 1920, 1080, 500)
+    assert "W*" in x and "abs(sin" in y and "sin(" in ang
+    x2, y2, a2 = LocalCutout._motion({"anchor": "center", "x0": .2, "x1": .7, "y0": .3}, 8.0, 120, 1920, 1080, 400)
+    assert "H*(0.3" in y2

@@ -24,7 +24,62 @@ class LocalCutout(LocalMotion):
                    "Arka plan + karakter farklı hızda hareket eder, karakter şarkının BPM'ine göre vurur."]
         return i
 
+    @staticmethod
+    def _motion(a: dict, dur: float, bpm: float, W: int, H: int, hpx: int):
+        """-> (x_expr, feet_y_expr, angle_expr) for one actor. Steps follow the beat; everything is deterministic."""
+        x0, x1 = float(a.get("x0", .5)), float(a.get("x1", a.get("x0", .5)))
+        m = a.get("motion", "idle")
+        hz = max(0.8, bpm / 60.0) if bpm else 2.0
+        x = f"W*({x0}+({x1}-{x0})*t/{dur:.3f})"
+        if a.get("anchor") == "center":                     # props that fly (kite, leaves)
+            y0 = float(a.get("y0", .3))
+            return (x, f"H*({y0}+0.05*sin(2*PI*t*0.7))", f"{a.get('rot', .22)}*sin(2*PI*t*0.9)")
+        base = float(a.get("base", .93))
+        feet = f"H*{base}"
+        if m == "walk":
+            return x, f"{feet}-{0.07 * hpx:.1f}*abs(sin(PI*t*{hz / 2:.3f}))", f"0.05*sin(PI*t*{hz / 2:.3f})"
+        if m == "hop":
+            return x, f"{feet}-{0.22 * hpx:.1f}*abs(sin(PI*t*{hz / 4:.3f}))", f"0.06*sin(PI*t*{hz / 4:.3f})"
+        if m == "lean":
+            return f"W*({x0}+0.015*sin(2*PI*t*0.8))", feet, f"0.24+0.05*sin(2*PI*t*3)"
+        return x, f"{feet}-{0.012 * hpx:.1f}*sin(2*PI*t*0.6)", f"0.015*sin(2*PI*t*0.6)"   # idle: breathing
+
+    def _video_actors(self, image, seconds, out, fx):
+        frames = max(2, int(seconds * FPS))
+        bpm = float(fx.get("bpm", 120))
+        W, H = 1920, 1080
+        acts = fx["actors"]
+        shadow = fx.get("shadow")
+        inputs = ["-loop", "1", "-i", str(image)]
+        parts = [f"[0:v]scale=2200:-1,zoompan=z='min(zoom+{0.06 / frames:.6f},1.06)':x='(iw-iw/zoom)*0.5'"
+                 f":y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS},eq=brightness=-0.02[v0]"]
+        last, idx = "v0", 1
+        for k, a in enumerate(acts):
+            hpx = int(H * float(a.get("h", .5)))
+            xe, ye, ang = self._motion(a, seconds, bpm, W, H, hpx)
+            inputs += ["-loop", "1", "-i", str(a["path"])]
+            flip = ",hflip" if float(a.get("x1", a.get("x0", .5))) < float(a.get("x0", .5)) else ""
+            parts.append(f"[{idx}:v]format=rgba,scale=-2:{hpx}{flip},rotate=a='{ang}':c=none:ow='hypot(iw,ih)':oh=ow[a{k}]")
+            if shadow and a.get("anchor") != "center":
+                inputs += ["-loop", "1", "-i", str(shadow)]
+                sw = int(hpx * 0.55)
+                parts.append(f"[{idx + 1}:v]format=rgba,scale={sw}:-2[s{k}]")
+                parts.append(f"[{last}][s{k}]overlay=x='{xe}-w/2':y='H*{float(a.get('base', .93))}-h/2':eval=frame:shortest=1[sv{k}]")
+                last = f"sv{k}"
+                idx += 1
+            yo = f"({ye})-{hpx}/2-h/2" if a.get("anchor") != "center" else f"({ye})-h/2"
+            parts.append(f"[{last}][a{k}]overlay=x='({xe})-w/2':y='{yo}':eval=frame:shortest=1[o{k}]")
+            last = f"o{k}"
+            idx += 1
+        parts.append(f"[{last}]format=yuv420p[v]")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        _run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(parts), "-map", "[v]", "-t", f"{seconds:.3f}",
+              "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(FPS), "-an", str(out)])
+        return out
+
     def video(self, project_id, prompt, image, seconds, out, fx, artist):
+        if fx.get("actors"):
+            return self._video_actors(image, seconds, out, fx)
         cut = fx.get("cutout")
         if not cut:  # scene without the character (cover / throne shots)
             return super().video(project_id, prompt, image, seconds, out, {}, artist)

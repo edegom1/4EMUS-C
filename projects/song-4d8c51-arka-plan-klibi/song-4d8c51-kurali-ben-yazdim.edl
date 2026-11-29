@@ -1,0 +1,90 @@
+TITLE: Kuralı Ben Yazdım
+FCM: NON-DROP FRAME
+
+001  S01_clip V     C        00:00:00:00 00:00:05:03 00:00:00:00 00:00:05:03
+* FROM CLIP NAME: S01_clip.mp4
+* COMMENT: title title
+
+002  S02_clip V     C        00:00:00:00 00:00:08:00 00:00:05:03 00:00:13:03
+* FROM CLIP NAME: S02_clip.mp4
+* COMMENT: sabah low
+
+003  S03_clip V     C        00:00:00:00 00:00:07:24 00:00:13:03 00:00:21:02
+* FROM CLIP NAME: S03_clip.mp4
+* COMMENT: sabah low
+
+004  S04_clip V     C        00:00:00:00 00:00:08:00 00:00:21:02 00:00:29:02
+* FROM CLIP NAME: S04_clip.mp4
+* COMMENT: sabah high
+
+005  S05_clip V     C        00:00:00:00 00:00:08:00 00:00:29:02 00:00:37:02
+* FROM CLIP NAME: S05_clip.mp4
+* COMMENT: kacis high
+
+006  S06_clip V     C        00:00:00:00 00:00:08:00 00:00:37:02 00:00:45:02
+* FROM CLIP NAME: S06_clip.mp4
+* COMMENT: kacis high
+
+007  S07_clip V     C        00:00:00:00 00:00:07:24 00:00:45:02 00:00:53:01
+* FROM CLIP NAME: S07_clip.mp4
+* COMMENT: firin high
+
+008  S08_clip V     C        00:00:00:00 00:00:08:01 00:00:53:01 00:01:01:02
+* FROM CLIP NAME: S08_clip.mp4
+* COMMENT: firin high
+
+009  S09_clip V     C        00:00:00:00 00:00:08:00 00:01:01:02 00:01:09:02
+* FROM CLIP NAME: S09_clip.mp4
+* COMMENT: kovalama high
+
+010  S10_clip V     C        00:00:00:00 00:00:08:00 00:01:09:02 00:01:17:02
+* FROM CLIP NAME: S10_clip.mp4
+* COMMENT: kovalama high
+
+011  S11_clip V     C        00:00:00:00 00:00:08:00 00:01:17:02 00:01:25:02
+* FROM CLIP NAME: S11_clip.mp4
+* COMMENT: kovalama high
+
+012  S12_clip V     C        00:00:00:00 00:00:08:00 00:01:25:02 00:01:33:02
+* FROM CLIP NAME: S12_clip.mp4
+* COMMENT: ruzgar high
+
+013  S13_clip V     C        00:00:00:00 00:00:08:00 00:01:33:02 00:01:41:02
+* FROM CLIP NAME: S13_clip.mp4
+* COMMENT: ruzgar medium
+
+014  S14_clip V     C        00:00:00:00 00:00:08:00 00:01:41:02 00:01:49:02
+* FROM CLIP NAME: S14_clip.mp4
+* COMMENT: cati high
+
+015  S15_clip V     C        00:00:00:00 00:00:07:24 00:01:49:02 00:01:57:01
+* FROM CLIP NAME: S15_clip.mp4
+* COMMENT: cati high
+
+016  S16_clip V     C        00:00:00:00 00:00:08:01 00:01:57:01 00:02:05:01
+* FROM CLIP NAME: S16_clip.mp4
+* COMMENT: yardim high
+
+017  S17_clip V     C        00:00:00:00 00:00:08:00 00:02:05:01 00:02:13:01
+* FROM CLIP NAME: S17_clip.mp4
+* COMMENT: yardim high
+
+018  S18_clip V     C        00:00:00:00 00:00:08:00 00:02:13:01 00:02:21:01
+* FROM CLIP NAME: S18_clip.mp4
+* COMMENT: yardim high
+
+019  S19_clip V     C        00:00:00:00 00:00:08:00 00:02:21:01 00:02:29:01
+* FROM CLIP NAME: S19_clip.mp4
+* COMMENT: ozgur high
+
+020  S20_clip V     C        00:00:00:00 00:00:08:00 00:02:29:01 00:02:37:01
+* FROM CLIP NAME: S20_clip.mp4
+* COMMENT: ozgur high
+
+021  S21_clip V     C        00:00:00:00 00:00:08:00 00:02:37:01 00:02:45:01
+* FROM CLIP NAME: S21_clip.mp4
+* COMMENT: bulusma medium
+
+022  S22_clip V     C        00:00:00:00 00:00:11:01 00:02:45:01 00:02:56:02
+* FROM CLIP NAME: S22_clip.mp4
+* COMMENT: bulusma medium

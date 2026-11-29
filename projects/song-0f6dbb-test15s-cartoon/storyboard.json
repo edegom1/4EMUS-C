@@ -1,0 +1,162 @@
+{
+ "engine": {
+  "style": "cartoon-street-story",
+  "face_policy": "title-only",
+  "excerpt": [
+   52.0,
+   67.0
+  ],
+  "slug": "song-0f6dbb-kurali-ben-yazdim",
+  "created": "2026-11-29 14:54:58",
+  "cut_plan": [
+   {
+    "start": 0.0,
+    "end": 5.066,
+    "level": "title",
+    "section": "drop",
+    "energy": 0.899
+   },
+   {
+    "start": 5.066,
+    "end": 15.0,
+    "level": "high",
+    "section": "drop",
+    "energy": 0.899
+   }
+  ]
+ },
+ "analysis_summary": {
+  "duration": 15.0,
+  "bpm": 120.0,
+  "sections": [
+   {
+    "start": 0.0,
+    "end": 7.07,
+    "energy": 0.899,
+    "label": "drop"
+   },
+   {
+    "start": 7.07,
+    "end": 15.0,
+    "energy": 1.0,
+    "label": "chorus"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "start": 0.0,
+   "end": 5.066,
+   "section": "drop",
+   "level": "title",
+   "role": "title",
+   "intensity": 0.9,
+   "character": "edo-demir",
+   "act": "Başlık",
+   "beat": "title card",
+   "location": "title card",
+   "camera_angle": "n/a",
+   "camera_motion": "slow push-in",
+   "character_motion": "",
+   "expression": "",
+   "lighting": "one colorful cartoon neighbourhood on kite day: pastel townhouses, yellow front door, mint awning, a red kite escaping, golden afternoon light",
+   "lyric": "",
+   "sung": false,
+   "image_prompt": "",
+   "video_prompt": "",
+   "plate_prompt": "",
+   "image_key": "title",
+   "cutout": false,
+   "cutout_pos": 0.5,
+   "cutout_scale": 0.8,
+   "face_visible": true,
+   "actors": [],
+   "retry": 0,
+   "effects": {
+    "zoom": 1.0,
+    "blur": 0,
+    "grain": 0.2,
+    "speed": 1.0,
+    "grade": "film",
+    "transition": "fade",
+    "particles": false,
+    "punch": 0,
+    "glow": 0
+   },
+   "status": {
+    "image": "none",
+    "video": "none",
+    "lipsync": "n/a",
+    "clip": "none"
+   },
+   "assets": {},
+   "version": 1
+  },
+  {
+   "n": 2,
+   "start": 5.066,
+   "end": 15.0,
+   "section": "drop",
+   "level": "high",
+   "role": "sabah",
+   "intensity": 0.9,
+   "character": "edo-demir",
+   "act": "sabah",
+   "beat": "sabah",
+   "location": "street",
+   "camera_angle": "n/a",
+   "camera_motion": "slow push-in",
+   "character_motion": "",
+   "expression": "",
+   "lighting": "one colorful cartoon neighbourhood on kite day: pastel townhouses, yellow front door, mint awning, a red kite escaping, golden afternoon light",
+   "lyric": "",
+   "sung": false,
+   "image_prompt": "wide cartoon neighbourhood street in the morning, row of pastel townhouses with a yellow front door, empty sidewalk, blue sky, no people, children's animated movie background, flat pastel colors with soft shading, warm low golden sun, long soft shadows, clean shapes",
+   "video_prompt": "",
+   "plate_prompt": "wide cartoon neighbourhood street in the morning, row of pastel townhouses with a yellow front door, empty sidewalk, blue sky, no people, children's animated movie background, flat pastel colors with soft shading, warm low golden sun, long soft shadows, clean shapes",
+   "image_key": null,
+   "cutout": false,
+   "cutout_pos": 0.5,
+   "cutout_scale": 0.8,
+   "face_visible": false,
+   "actors": [
+    {
+     "id": "juno",
+     "h": 0.5,
+     "x0": 0.28,
+     "motion": "idle"
+    },
+    {
+     "id": "kite",
+     "prop": true,
+     "anchor": "center",
+     "h": 0.38,
+     "x0": 0.55,
+     "x1": 0.7,
+     "y0": 0.26
+    }
+   ],
+   "retry": 0,
+   "effects": {
+    "zoom": 1.0,
+    "blur": 0,
+    "grain": 0.08,
+    "speed": 1.0,
+    "grade": "warm",
+    "transition": "fade",
+    "particles": false,
+    "punch": 0.012,
+    "glow": 0.15
+   },
+   "status": {
+    "image": "none",
+    "video": "none",
+    "lipsync": "n/a",
+    "clip": "none"
+   },
+   "assets": {},
+   "version": 1
+  }
+ ]
+}

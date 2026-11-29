@@ -162,7 +162,13 @@ def generate_scene(pid: str, n: int, stages: tuple[str, ...] = ("image", "video"
                 progress(40, f"Sahne {n}: video")
                 prov = providers.get(st["video_provider"])
                 vfx = {}
-                if st["video_provider"] == "local-cutout" and sc.get("cutout", True):
+                if st["video_provider"] == "local-cutout" and sc.get("actors"):
+                    res = []
+                    for a in sc["actors"]:
+                        pth = config.ROOT / "characters" / ("props" if a.get("prop") else a["id"]) / (a["id"] + ".png" if a.get("prop") else "body.png")
+                        res.append({**a, "path": str(pth)})
+                    vfx = {"actors": res, "bpm": (p["analysis"] or {}).get("bpm", 120), "shadow": str(config.ROOT / "characters" / "props" / "shadow.png")}
+                elif st["video_provider"] == "local-cutout" and sc.get("cutout", True):
                     cp = config.STORAGE_DIR / "artist-cutouts" / f"{p['artist']}.png"
                     if not cp.exists():
                         base = artist_refs(p["artist"])

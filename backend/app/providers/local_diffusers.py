@@ -47,10 +47,12 @@ class LocalDiffusers(Provider):
                             ["GPU yok: ~20-30 sn / görsel. Kişi/yüz üretmez; karakter referans görselden gelir.",
                              "Model: SD 1.5 (CreativeML OpenRAIL-M) + LCM-LoRA."])
 
-    def image(self, project_id, prompt, refs, out, artist, seed: int = 7):
+    def image(self, project_id, prompt, refs, out, artist, seed: int = 7, width: int = 896, height: int = 504,
+              suffix: str | None = None, negative: str | None = None):
         import torch
         out.parent.mkdir(parents=True, exist_ok=True)
-        img = _get()(prompt + STYLE, negative_prompt=NEG, num_inference_steps=4, guidance_scale=1.0,
-                     width=896, height=504, generator=torch.Generator().manual_seed(seed)).images[0]
+        img = _get()(prompt + (STYLE if suffix is None else suffix), negative_prompt=NEG if negative is None else negative,
+                     num_inference_steps=4, guidance_scale=1.0, width=width, height=height,
+                     generator=torch.Generator().manual_seed(seed)).images[0]
         img.save(out)
         return out

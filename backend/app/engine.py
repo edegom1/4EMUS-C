@@ -60,7 +60,8 @@ def new_project(artist_id: str, audio: Path, title: str, excerpt: tuple[float, f
     p["analysis"] = structure.slice_analysis(full, t0, t1) if excerpt else full
     p["engine"] = {"style": style, "face_policy": face_policy, "excerpt": [t0, t1], "slug": f"{p['id']}-{slug(title)}",
                    "created": time.strftime("%Y-%m-%d %H:%M:%S")}
-    p["settings"].update(image_provider="local-diffusers", video_provider="local-motion", lipsync_provider="none")
+    uses_actors = bool(story.load_style(style).get("uses_actors"))
+    p["settings"].update(image_provider="local-diffusers", video_provider="local-cutout" if uses_actors else "local-motion", lipsync_provider="none")
     p["steps"]["analysis"] = "done"
     sd = pipeline.storage.song_dir(p["id"])
     tc = make_title_card(artist_id, title, sd / "characters" / "title_card.png", tpl["title_card"]["accent"].lstrip("#"))

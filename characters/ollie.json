@@ -1,0 +1,15 @@
+{
+ "id": "ollie",
+ "kind": "story",
+ "fictional": true,
+ "name": "Ollie",
+ "gen_prompt": "a round friendly baker man with a tall white chef hat, white apron and rosy cheeks, full body children's animation character, standing, front view, head to toe visible, simple clean shapes, soft shading, smooth outlines, pastel colors, plain white background",
+ "chosen_candidate": 1,
+ "reference_images": [
+  "characters/ollie/body.png"
+ ],
+ "consistency_rules": [
+  "her sahnede aynı kesit görsel kullanılır",
+  "kıyafet ve renkler değişmez"
+ ]
+}
