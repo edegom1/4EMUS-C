@@ -32,3 +32,6 @@ Replicate, Anthropic yönetmen, YouTube yükleme, S3/R2 yansıtma, faster-whispe
 - Yeni sağlayıcılar: `local-diffusers` (SD1.5+LCM arka plan, ~25 sn/görsel) ve `local-cutout` (Edo kesiti + paralaks + BPM'e vuran hareket).
 - 23 sahne üretildi (~11 dk) ve render edildi (~5 dk): 1920x1080 (85 MB), Shorts, tanıtım; video/ses süresi şarkıyla uyumlu.
 - **Sınırlar:** karakter aynı pozda 2B kesit; DUDAK SENKRONİZASYONU YOK; bazı arka planlar istemle örtüşmüyor (boş sahne, doku); tahtlı kareler yalnızca kapak görselinde.
+
+## Oturum 3 — yüz kuralı (kullanıcı kararı)
+Edo'nun yüzü yalnızca açılış başlık görselinde (şarkı adıyla); sonrasında yüzsüz (siluet/arkadan/eller). Plan dosyaları (`production/`, `prompts/`) buna göre yeniden yazıldı (33 yüzsüz çekim). Stüdyoda `local-cutout` siluet modu eklendi (tam siyah siluet; ilk denemede renk düzenlemesi konturu açığa çıkarmıştı, tam siyaha çekilerek düzeltildi). Taslak v3 render edildi (176.08 sn, 22 sahne önbellekten değil yeniden). Yine: dudak senkronizasyonu yok, karakter aynı pozda.

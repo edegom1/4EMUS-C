@@ -19,6 +19,7 @@
 6. **Kare hızı:** stüdyo şu an 25 fps (`render.FPS`); kaynak video 30 fps. Varsayım: üretim araçlarının çıktısı neyse ana montajda tek bir hıza (öneri: 30) dönüştürülür.
 
 ## Varsayımlar
+- **Yüz kuralı:** Edo'nun yüzü yalnızca S01 başlık çekiminde; diğer çekimlerde yok. Bu, dudak senkronizasyonu ihtiyacını da ortadan kaldırır. "Başlık görseli" yorumu: şarkı adı yazısıyla birlikte gösterilen açılış görseli (yorum yanlışsa söyleyin).
 - Görsel dil: 4E MUSIC house style (kullanıcının banner'ı: yarı-gerçekçi stilize 3B, mor/altın) + bu şarkı için soğuk mavi → altın paleti. Şablondaki "renkli, karikatürize 3B, sıcak ışık" özellikleri şu şekilde kullanıldı: ifadeli karakterler, parlak/sıcak "Cam Saray" sahneleri soğuk sokakla karşıtlık kurar, "sahte set" çöküşünde oyunbaz sürreal hareket.
 - Edo sabit sanatçı kadrosundandır; MIMO ve MASALCI bu şarkı için YENİ icat edilmiş karakterlerdir.
 - Hiçbir referans videonun kare/olay örgüsü/karakteri kullanılmadı.

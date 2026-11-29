@@ -1,4 +1,6 @@
 # CHARACTER BIBLE
+
+> song-001 "Kuralı Ben Yazdım" için istisna: Edo'nun yüzü yalnızca başlık görselinde gösterilir.
 Karakterler **tamamen kurgusal animasyon karakterleridir**; gerçek kişiye benzetilmez.
 
 ## Tutarlılık kuralları (her sahnede)

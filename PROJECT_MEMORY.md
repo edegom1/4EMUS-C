@@ -6,6 +6,7 @@ Gemini'de üretilen hazır şarkıları (WAV/MP3/M4A/FLAC) 4E MUSIC'in 4 sabit a
 **Müzik üretimi kapsam dışıdır.** Şirket bilgisayarına hiçbir şey kurulmaz; her şey GitHub Codespaces/bulutta çalışır.
 
 ## Kesin kurallar
+0. **Song-001 yüz kuralı:** Edo'nun yüzü yalnızca açılış başlık görselinde (şarkı adıyla); sonrasında arkadan/silüet/eller. (Kullanıcı kararı)
 1. Ücretli servis, kullanıcının proje bazında onayladığı bütçe olmadan ÇAĞRILMAZ (`backend/app/costs.py` zorlar).
 2. YouTube'a yayın yalnızca kullanıcı onayıyla; varsayılan gizlilik `private`.
 3. Çalışmayan servis çalışıyormuş gibi gösterilmez (`providers` → `available`, `verified`).

@@ -1,4 +1,6 @@
 # production/ — "Kuralı Ben Yazdım"
+**Yüz kuralı:** Edo'nun yüzü yalnızca S01 başlık çekiminde görünür; S02–S34 yüzsüzdür.
+
 Plan dosyaları (üretim henüz yapılmadı):
 - `project-brief.md` — girdiler, eksikler, varsayımlar, araçlar
 - `story-and-timing.md` — öncül, üç perde, tüm şarkıyı kapsayan zaman haritası

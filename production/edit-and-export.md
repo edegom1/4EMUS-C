@@ -1,6 +1,8 @@
 # Montaj ve çıktı planı
 
 ## İsimlendirme
+S01 başlık görseli montajda `KURALI BEN YAZDIM / EDO DEMİR` yazısıyla hazırlanır (yazı modele değil montaja ait). Yüz yalnızca bu çekimde görünür; kontrol maddesi: S02–S34 çekimlerinin hepsi yüzsüz mü?
+
 Keyframe: `S{nn}_kf_v{k}.png` · Klip: `S{nn}_clip_v{k}.mp4` · Seçilen: `S{nn}_final.mp4` (stüdyoda `storage/songs/<id>/scenes/`). Sürümler silinmez; üzerine yazılmaz.
 
 ## Müzik senkronu
