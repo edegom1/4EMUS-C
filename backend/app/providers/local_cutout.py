@@ -39,7 +39,9 @@ class LocalCutout(LocalMotion):
         pulse = f"pow(cos(PI*t*{bpm / 60:.4f}),2)"
         bg = (f"[0:v]scale=2200:-1,zoompan=z='min(zoom+{0.10 / frames:.6f},1.10)':x='(iw-iw/zoom)*0.5+8*on/{FPS}'"
               f":y='ih/2-(ih/zoom/2)':d={frames}:s=1920x1080:fps={FPS},eq=brightness=-0.04:saturation=0.95[bg]")
-        fg = (f"[1:v]format=rgba,scale=-2:{ch},eq=brightness=-0.05:saturation=0.95[fg]")
+        # FACE POLICY: unless the scene explicitly allows the face, the character is a dark silhouette
+        look = "eq=brightness=-0.05:saturation=0.95" if fx.get("face_visible") else "colorchannelmixer=rr=0:gg=0:bb=0"
+        fg = (f"[1:v]format=rgba,scale=-2:{ch},{look}[fg]")
         comp = (f"[bg][fg]overlay=x='(W-w)*{pos}+10*sin(t*0.7)':y='H-h+{bounce * 0.5:.1f}-{bounce:.1f}*{pulse}'"
                 f":eval=frame:shortest=1,format=yuv420p[v]")
         _run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", str(image), "-loop", "1", "-i", str(cut),

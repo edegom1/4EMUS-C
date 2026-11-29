@@ -171,7 +171,8 @@ def generate_scene(pid: str, n: int, stages: tuple[str, ...] = ("image", "video"
                         from .cutout import make_cutout
                         make_cutout(base[0], cp)
                     vfx = {"cutout": str(cp), "bpm": (p["analysis"] or {}).get("bpm", 120), "pos": sc.get("cutout_pos", 0.5),
-                           "scale": sc.get("cutout_scale", 0.78), "energy": sc["intensity"]}
+                           "scale": sc.get("cutout_scale", 0.78), "energy": sc["intensity"],
+                           "face_visible": bool(sc.get("face_visible", False))}
                 sc["assets"]["video"] = str(prov.video(pid, sc["video_prompt"], Path(sc["assets"]["image"]), dur, vid, vfx, artist))
                 sc["status"]["video"] = "done"
             if "lipsync" in stages:
