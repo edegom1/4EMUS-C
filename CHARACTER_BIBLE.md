@@ -15,3 +15,12 @@ Yüz, saç modeli, gözler, vücut yapısı, yaş görünümü, kıyafet stili v
 
 ## Referans yükleme
 Arayüz → Sanatçılar → dosya seç (PNG/JPG/WEBP). İlk dosya (alfabetik) birincil referanstır.
+
+## Kaynak referans (2026-11-29)
+`artists/<id>/references/primary.png` dosyaları, 4E MUSIC kanal bannerından kırpılmıştır (kullanıcının kendi görseli).
+Banner stili: yarı-gerçekçi 3D/anime karışımı, mor-altın neon gece paleti.
+- EDO: dalgalı sarışın saç, siyah kapüşonlu ceket, gümüş zincir.
+- EGO: koyu kahve dalgalı saç, beyaz kapüşonlu üst + mavi parlak ceket, gümüş zincir.
+- EBO: uzun dalgalı sarışın saç, halka küpe, mor takım/ceket. **Referansta üst kısa kesim; sistem kuralı gereği kapalı/ölçülü kıyafet tercih edilir, üretimde kontrol et.**
+- EMO: koyu dalgalı saç, bıyık + kısa sakal, siyah desenli blazer, kol saati.
+Kırpımlarda komşu karakterlerden küçük şeritler kalmış olabilir; daha temiz tekil karakter görselleri yüklenince `primary.png` üzerine yaz.
