@@ -1,0 +1,9 @@
+# Optional heavy extras (CPU works, GPU faster). Install with: make setup-ml
+torch
+diffusers
+transformers
+accelerate
+peft
+safetensors
+rembg[cpu]
+faster-whisper

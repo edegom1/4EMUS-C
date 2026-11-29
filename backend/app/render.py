@@ -97,6 +97,10 @@ def render_segment(clip: Path, frames: int, fx: dict, lines: list[dict], scene_s
     chain.append(f"fps={FPS}")
     if zoom != 1.0:
         chain.append(f"scale=iw*{zoom}:ih*{zoom},crop={W}:{H}")
+    punch, bpm = float(fx.get("punch", 0)), float(fx.get("bpm", 0))
+    if punch > 0 and bpm > 0:  # zoom pulse on every beat (the scene starts on a downbeat)
+        e = f"(1+{punch}*pow(cos(PI*t*{bpm / 60:.4f}),2))"
+        chain.append(f"scale=w='iw*{e}':h='ih*{e}':eval=frame,crop={W}:{H}")
     if blur > 0:
         chain.append(f"boxblur={blur}:1")
     g = GRADES.get(fx.get("grade", "none"), "")
@@ -109,6 +113,9 @@ def render_segment(clip: Path, frames: int, fx: dict, lines: list[dict], scene_s
         chain.append("fade=t=in:st=0:d=0.4")
     elif tr == "flash":
         chain.append("fade=t=in:st=0:d=0.25:color=white")
+    glow = float(fx.get("glow", 0))
+    if glow > 0:  # soft highlight bloom (lens-flare-like glow)
+        chain.append(f"split=2[ga][gb];[gb]lutyuv=y='if(gt(val,185),val,0)',gblur=sigma=24[gg];[ga][gg]blend=all_mode=screen:all_opacity={glow}")
     vf = ",".join(chain)
     fc = f"[0:v]{vf}[v0]"
     last = "v0"

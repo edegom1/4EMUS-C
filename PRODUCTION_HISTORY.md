@@ -35,3 +35,6 @@ Replicate, Anthropic yönetmen, YouTube yükleme, S3/R2 yansıtma, faster-whispe
 
 ## Oturum 3 — yüz kuralı (kullanıcı kararı)
 Edo'nun yüzü yalnızca açılış başlık görselinde (şarkı adıyla); sonrasında yüzsüz (siluet/arkadan/eller). Plan dosyaları (`production/`, `prompts/`) buna göre yeniden yazıldı (33 yüzsüz çekim). Stüdyoda `local-cutout` siluet modu eklendi (tam siyah siluet; ilk denemede renk düzenlemesi konturu açığa çıkarmıştı, tam siyaha çekilerek düzeltildi). Taslak v3 render edildi (176.08 sn, 22 sahne önbellekten değil yeniden). Yine: dudak senkronizasyonu yok, karakter aynı pozda.
+
+## Oturum 4 — 4E-MUSIC-VIDEO-ENGINE
+5 referans repo incelendi (`docs/REPO_REVIEW.md`). OneShot MV `beat.py` vendor edildi; `structure/cutplan/story/qc/edl/engine/cli/hardware` ve `comfyui` sağlayıcısı yazıldı. Klasör yapısı istenen düzene getirildi. **15 sn test klibi**: önizleme QC → 1080p QC geçti (boyut, süre 15.00/15.00, 375 kare, siyah/donma yok, ses kaynağa göre korunmuş, kesimlerin 4/4'ü vuruşa ±60 ms). İlk QC turunda ses kontrolü kaynağın 0 dBFS tepeli masterını klip hatası saydı; kontrol "kaynağa göre korunmuş mu" olarak düzeltildi. ComfyUI istemcisi yerel CPU ComfyUI'a karşı denendi. OpenKatana kuruldu, `doctor` ve örnek render çalıştı; hatta bağlanmadı. Birim testleri: 7 geçti.

@@ -152,7 +152,7 @@ def generate_scene(pid: str, n: int, stages: tuple[str, ...] = ("image", "video"
                     sc["assets"]["image"] = str(providers.get("local-motion").image(pid, sc["image_prompt"], refs, img, artist))
                 elif st["image_provider"] == "local-diffusers":
                     prov = providers.get("local-diffusers")
-                    sc["assets"]["image"] = str(prov.image(pid, sc.get("plate_prompt") or sc["location"], [], img, artist, seed=100 + n))
+                    sc["assets"]["image"] = str(prov.image(pid, sc.get("plate_prompt") or sc["location"], [], img, artist, seed=100 + n + 1000 * sc.get("retry", 0)))
                 else:
                     prov = providers.get(st["image_provider"])
                     sc["assets"]["image"] = str(prov.image(pid, sc["image_prompt"], refs, img, artist))
@@ -254,7 +254,7 @@ def _lines_for(p: dict, a: float, b: float):
     return [l for l in p["lyric_timing"] if l["start"] < b and l["end"] > a]
 
 
-def run_render(pid: str, progress, formats=("youtube", "shorts", "promo")):
+def run_render(pid: str, progress, formats=("youtube", "shorts", "promo"), preview: bool = False):
     with project_lock(pid):
         p = _load(pid)
     sb = p["storyboard"]
@@ -274,13 +274,22 @@ def run_render(pid: str, progress, formats=("youtube", "shorts", "promo")):
         for k in range(i0, i1):
             s = sb[k]
             frames = edges[k + 1] - edges[k]
-            f, did = render.render_segment(Path(s["assets"]["clip"]), frames, s["effects"], _lines_for(p, s["start"], s["end"]),
+            f, did = render.render_segment(Path(s["assets"]["clip"]), frames, {**s["effects"], "bpm": (p["analysis"] or {}).get("bpm", 0)}, _lines_for(p, s["start"], s["end"]),
                                            s["start"], d / "project-files" / "segments", s["n"], W, H, s["version"])
             stats["rendered" if did else "cached"] += 1
             res.append(f)
             progress(base_progress + span * (k - i0 + 1) / (i1 - i0), f"Sahne {s['n']} {'render' if did else 'önbellekten'}")
         return res
 
+    if preview:  # fast low-res preview of the whole timeline (used by the test-clip gate and QC)
+        res = segs((0, len(sb)), 640, 360, 0, 90)
+        out = d / "renders" / f"{p['id']}_preview_640x360.mp4"
+        render.concat_and_mux(res, audio, out)
+        outs["preview"] = str(out)
+        with project_lock(pid):
+            p2 = _load(pid); p2["outputs"] = outs; _save(p2)
+        progress(100, "Önizleme hazır")
+        return
     if "youtube" in formats:
         res = segs((0, len(sb)), 1920, 1080, 0, 70)
         out = d / "renders" / f"{p['id']}_youtube_1920x1080.mp4"

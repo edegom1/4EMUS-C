@@ -19,3 +19,8 @@ songs/*/audio/
 songs/*/renders/
 songs/*/shorts/
 songs/*/scenes/
+renders/*
+exports/*
+!renders/.gitkeep
+!exports/.gitkeep
+previews/

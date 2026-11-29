@@ -1,41 +1,35 @@
 # INSTALLATION GUIDE
 **Şirket bilgisayarına bir şey kurma.** Her şey GitHub Codespaces'te (tarayıcıdan) çalışır.
 
-## 1. GitHub'a bağla (bir kez)
-1. Claude Code oturumunda GitHub hesabını bağla: https://claude.ai/connect-github
-2. Private repo oluştur: `4E-MUSIC-STUDIO` ve bu klasörü push et:
-```bash
-git remote add origin https://github.com/<kullanici>/4E-MUSIC-STUDIO.git
-git push -u origin main
-```
+## 1. Repo
+Repo adı: şu an `edegom1/4EMUS-C`. İstenen ad `4E-MUSIC-VIDEO-ENGINE` ve **private**: GitHub → repo → Settings → General → *Repository name* ile adı değiştir, en alttaki *Danger Zone → Change visibility → Make private* ile gizle (bağlantılar bozulmaz).
 
 ## 2. Codespaces
-Repo → Code → Codespaces → Create. `.devcontainer` Python, Node ve FFmpeg'i kurar, arayüzü derler.
+Repo → Code → Codespaces → Create codespace on main. `.devcontainer` Python, Node ve FFmpeg'i kurar. Sonra:
 ```bash
-cd backend && uvicorn app.main:app --host 0.0.0.0 --port 8000
+bash scripts/setup.sh
 ```
-Port 8000'i aç → stüdyo arayüzü (YENİ KLİP OLUŞTUR).
-Geliştirme için arayüz: `cd frontend && npm run dev`.
+Arka plan görselleri (SD 1.5) için `bash scripts/setup.sh ml` (torch ~2 GB ve model ~4 GB indirir; Codespaces 4 çekirdekte görsel başına ~25 sn).
 
-## 3. Ortam değişkenleri (Codespaces Secrets — repo'ya yazma)
-| Değişken | Ne için | Zorunlu mu |
+## 3. Çalıştırma
+```bash
+make test                                   # hızlı birim testleri
+make test-clip AUDIO=/yol/sarki.wav ARTIST=edo-demir TITLE="Adı" START=52 END=67
+make serve                                  # arayüz + API :8000
+```
+Test klibi: önizleme → QC → (geçerse) 1080p → QC → `exports/<proje>/` (MP4, EDL, storyboard.md, REPORT.md).
+
+## 4. Ortam değişkenleri (Codespaces Secrets; repoya yazma)
+| Değişken | Ne için | Not |
 |---|---|---|
-| `STORAGE_DIR` | yerel çalışma/önbellek klasörü | hayır |
-| `S3_BUCKET, S3_ENDPOINT, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY` | Cloudflare R2/S3 yansıtma (+ `pip install boto3`) | hayır |
-| `REPLICATE_API_TOKEN`, `REPLICATE_VIDEO_MODEL`, `REPLICATE_LIPSYNC_MODEL` (+ `*_INPUT_JSON`, `*_KEY`) | gerçek animasyon/dudak senk. (ÜCRETLİ) | hayır |
-| `ANTHROPIC_API_KEY` | LLM yönetmen (ÜCRETLİ) | hayır |
-| `YOUTUBE_CLIENT_ID/SECRET/REFRESH_TOKEN` | YouTube yükleme | hayır |
-| `EST_COST_*` | bütçe kapısı için tahmini birim maliyetler — sağlayıcı fiyatına göre güncelle | hayır |
+| `STORAGE_DIR` | çalışma/önbellek | varsayılan `storage/` (git dışı) |
+| `COMFYUI_URL`, `COMFYUI_*_WORKFLOW` | GPU'lu ComfyUI köprüsü | bkz. `docs/GPU_CLOUD.md` |
+| `REPLICATE_API_TOKEN`, `REPLICATE_*_MODEL` | Replicate (ücretli) | proje başına bütçe onayı gerekir |
+| `ANTHROPIC_API_KEY` | LLM yönetmen (ücretli) | onay gerekir |
+| `YOUTUBE_CLIENT_ID/SECRET/REFRESH_TOKEN` | YouTube | yayın her zaman kullanıcı onayıyla |
+| `S3_*` | R2/S3 yansıtma | `pip install boto3` |
 
-## 4. Test
-```bash
-python backend/tests/make_test_song.py /tmp/test_song.wav
-cd backend && TEST_SONG=/tmp/test_song.wav python -m pytest -q tests
-```
-
-## 5. İlk gerçek klip
-1. Sanatçılar → referans görselleri yükle.
-2. YENİ KLİP OLUŞTUR → şarkı + sözler.
-3. ▶ Hepsini çalıştır (ücretsiz yerel sağlayıcıyla taslak) → storyboard'da sahneleri incele, efekt ayarla, beğenmediğini ↻ ile yeniden üret.
-4. Gerçek animasyon istiyorsan: sağlayıcıyı `replicate` yap, bütçe onayla, tek sahne dene.
-5. YouTube paketi → onayla (gizli yükle) → yükle.
+## 5. Bilinen kurulum tuzakları (denendi)
+- OpenCV 5.x'te Haar yüz dedektörü yok → `opencv-python-headless==4.10.0.84` sabitli.
+- `faster-whisper` ile PyAV sürüm uyuşmazlığı olabilir → sesi `librosa.load(sr=16000)` ile dizi olarak ver.
+- Bu kapsül (GPU'suz) `replicate.com`, `fal.run`, `youtube.com` ve `download.pytorch.org` adreslerine erişemiyordu; Codespaces'te durum farklı olabilir.

@@ -11,6 +11,7 @@ jobs:
         with: { node-version: 22 }
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
       - run: pip install -r backend/requirements.txt pytest
+      - run: cd backend && STORAGE_DIR=$(mktemp -d) python -m pytest -q tests/test_engine.py
       - name: Generate synthetic test song
         run: python backend/tests/make_test_song.py /tmp/test_song.wav
       - run: cd backend && TEST_SONG=/tmp/test_song.wav python -m pytest -q tests

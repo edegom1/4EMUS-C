@@ -1,0 +1,32 @@
+{
+ "id": "emo",
+ "name": "EMO",
+ "kind": "artist",
+ "fictional": true,
+ "identity": {
+  "age": "olgun",
+  "hair": "koyu, düzgün taranmış",
+  "eyes": "yorgun, derin",
+  "body": "olgun, orta yapılı",
+  "outfit": "koyu renk klasik kıyafetler (ceket, gömlek)",
+  "distinguishing": "BIYIKLI VE SAKALLI (karakter kimliğinin parçası, her sahnede korunmalı)",
+  "palette": [
+   "#14100E",
+   "#7A5C3A",
+   "#9AA4B2"
+  ],
+  "mood": "hüzünlü, dramatik, duygusal"
+ },
+ "reference_images": [
+  "artists/emo/references/primary.png"
+ ],
+ "consistency_rules": [
+  "Yüz, saç, göz, vücut, yaş görünümü ve kıyafet stili tüm sahnelerde aynı kalır",
+  "Gerçek insan değil; tamamen kurgusal animasyon karakteri",
+  "Her üretimde references/ klasöründeki görseller referans olarak kullanılır"
+ ],
+ "extra_rules": [
+  "",
+  "EMO: bıyıklı ve sakallı"
+ ]
+}

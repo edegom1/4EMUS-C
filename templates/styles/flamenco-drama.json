@@ -1,0 +1,72 @@
+{
+ "id": "flamenco-drama",
+ "status": "authored",
+ "source": "Kullanıcının verdiği tarif (Sagopa Kajmer - Galiba / Flamenco Vocal Mix referansı). Video bu ortamdan izlenemediği için bu şablon kullanıcının maddelerinden yazıldı; referansın sahneleri kopyalanmaz.",
+ "traits": [
+  "flamenko ve İspanyol atmosferi",
+  "tutkulu ve melankolik anlatım",
+  "sinematik kamera açıları",
+  "duygusal yakın planlar (yüz yerine el/siluet/kumaş)",
+  "hikâye anlatan mekânlar",
+  "sıcak, dramatik ışık",
+  "ritme uygun geçişler"
+ ],
+ "palette": [
+  "#1A0F0C",
+  "#C8501E",
+  "#E8B04A",
+  "#7A1E1E",
+  "#2B1B2E"
+ ],
+ "grade": "warm",
+ "fx": {
+  "grain": 0.35,
+  "particles": false,
+  "transition": "fade"
+ },
+ "cut_bars": {
+  "low": 8,
+  "medium": 2,
+  "high": 1
+ },
+ "continuity": "same film throughout: terracotta arches, brass lanterns, a red silk dress, dusk to night, warm candle and lantern light, shallow depth of field",
+ "beats": [
+  {
+   "role": "establish",
+   "location": "courtyard",
+   "camera": "slow push-in",
+   "plate": "empty Andalusian courtyard at dusk, terracotta arches, brass lanterns glowing, wooden stage and chairs, warm orange light, no people, no faces, no text"
+  },
+  {
+   "role": "build",
+   "location": "alley",
+   "camera": "slow tracking",
+   "plate": "narrow whitewashed alley at night after rain, wet cobblestones reflecting warm lantern light, wrought iron balconies, no people, no faces, no text"
+  },
+  {
+   "role": "build",
+   "location": "guitar",
+   "camera": "slow push-in",
+   "plate": "close-up of a flamenco guitar on a wooden chair, candlelight, shallow depth of field, warm bokeh, dust in the air, no people, no faces, no text"
+  },
+  {
+   "role": "climax",
+   "location": "dancer",
+   "camera": "orbit",
+   "plate": "backlit silhouette of a flamenco dancer in a swirling red silk dress against glowing orange arches, dramatic rim light, dust, motion, faceless silhouette"
+  },
+  {
+   "role": "climax",
+   "location": "fabric",
+   "camera": "fast push-in",
+   "plate": "red silk fabric whipping in the wind against a burning orange sunset sky over rooftops, dramatic, no people, no faces, no text"
+  },
+  {
+   "role": "release",
+   "location": "moon",
+   "camera": "slow pull-back",
+   "plate": "huge moon over empty courtyard arches at night, a single red silk dress lying on the stage, lanterns fading, melancholic, no people, no faces, no text"
+  }
+ ],
+ "plate_suffix": "warm orange and deep red palette, soft film look"
+}

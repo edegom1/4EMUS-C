@@ -1,0 +1,22 @@
+{
+ "artist": "ebo",
+ "default_style": "flamenco-drama",
+ "face_policy_default": "free",
+ "face_policy_note": "title-only: yüz yalnızca açılış başlık görselinde; free: yüz serbest (dudak senkronizasyonu aracı gerekir)",
+ "title_card": {
+  "layout": "face-left/title-right",
+  "accent": "#C9A27A"
+ },
+ "palette": [
+  "#F2E6D8",
+  "#C9A27A",
+  "#3A2E39"
+ ],
+ "camera_style": "sinematik, yavaş dolly, yüz ifadesi yakın planları",
+ "outputs": [
+  "16:9 full",
+  "9:16 full",
+  "15-30s promo"
+ ],
+ "status": "edo-demir: song-001 ile test edildi; diğerleri: şablon yazıldı, henüz klip üretilmedi"
+}

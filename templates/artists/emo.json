@@ -1,0 +1,22 @@
+{
+ "artist": "emo",
+ "default_style": "flamenco-drama",
+ "face_policy_default": "free",
+ "face_policy_note": "title-only: yüz yalnızca açılış başlık görselinde; free: yüz serbest (dudak senkronizasyonu aracı gerekir)",
+ "title_card": {
+  "layout": "face-left/title-right",
+  "accent": "#7A5C3A"
+ },
+ "palette": [
+  "#14100E",
+  "#7A5C3A",
+  "#9AA4B2"
+ ],
+ "camera_style": "yavaş, yakın yüz çekimleri, sığ alan derinliği",
+ "outputs": [
+  "16:9 full",
+  "9:16 full",
+  "15-30s promo"
+ ],
+ "status": "edo-demir: song-001 ile test edildi; diğerleri: şablon yazıldı, henüz klip üretilmedi"
+}

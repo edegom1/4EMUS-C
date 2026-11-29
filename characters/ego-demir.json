@@ -1,0 +1,32 @@
+{
+ "id": "ego-demir",
+ "name": "EGO DEMİR",
+ "kind": "artist",
+ "fictional": true,
+ "identity": {
+  "age": "genç (Edo'dan biraz daha genç)",
+  "hair": "koyu renkli, hafif dalgalı",
+  "eyes": "sıcak, koyu",
+  "body": "zayıf-atletik",
+  "outfit": "modern beyaz ve mavi kıyafetler",
+  "distinguishing": "bıyıksız, sakalsız",
+  "palette": [
+   "#FFFFFF",
+   "#2E6BFF",
+   "#12203F"
+  ],
+  "mood": "neşeli, romantik, enerjik"
+ },
+ "reference_images": [
+  "artists/ego-demir/references/primary.png"
+ ],
+ "consistency_rules": [
+  "Yüz, saç, göz, vücut, yaş görünümü ve kıyafet stili tüm sahnelerde aynı kalır",
+  "Gerçek insan değil; tamamen kurgusal animasyon karakteri",
+  "Her üretimde references/ klasöründeki görseller referans olarak kullanılır"
+ ],
+ "extra_rules": [
+  "",
+  ""
+ ]
+}

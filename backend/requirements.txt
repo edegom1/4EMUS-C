@@ -7,3 +7,4 @@ soundfile
 httpx>=0.27
 pydantic>=2
 # optional: boto3 (S3/R2 mirroring), faster-whisper (automatic lyric transcription)
+opencv-python-headless==4.10.0.84

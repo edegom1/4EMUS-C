@@ -1,0 +1,54 @@
+{
+ "id": "night-city-drama",
+ "status": "authored",
+ "source": "song-001 (Kuralı Ben Yazdım) görsel dilinden",
+ "traits": [
+  "gece şehri",
+  "soğuk mavi → altın",
+  "enkaz ve taht motifi"
+ ],
+ "palette": [
+  "#0B0B0F",
+  "#1F3A5F",
+  "#F5C84C"
+ ],
+ "grade": "cool",
+ "fx": {
+  "grain": 0.4,
+  "particles": true,
+  "transition": "flash"
+ },
+ "cut_bars": {
+  "low": 4,
+  "medium": 2,
+  "high": 1
+ },
+ "continuity": "snowy ruined district, cold blue lamps, a shattered stone throne on a distant hill, gold light at the climax",
+ "beats": [
+  {
+   "role": "establish",
+   "location": "district",
+   "camera": "slow push-in",
+   "plate": "abandoned snowy city district at night, ruined concrete buildings, cold blue street lamps, distant shattered stone throne on a hill, no people, no faces, no text"
+  },
+  {
+   "role": "build",
+   "location": "wall",
+   "camera": "slow tracking",
+   "plate": "gritty concrete wall with chalk scribbles under a flickering street lamp, alley, no people, no faces, no text"
+  },
+  {
+   "role": "climax",
+   "location": "stairs",
+   "camera": "orbit",
+   "plate": "staircase of broken concrete slabs rising to a stone throne, golden light, dust storm, no people, no faces, no text"
+  },
+  {
+   "role": "release",
+   "location": "plaza",
+   "camera": "slow pull-back",
+   "plate": "vast plaza at night lit by golden light, floating gold dust, no people, no faces, no text"
+  }
+ ],
+ "plate_suffix": "cold blue and gold palette, film look"
+}

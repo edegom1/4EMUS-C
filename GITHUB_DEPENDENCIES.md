@@ -1,31 +1,23 @@
-# GITHUB DEPENDENCIES  (araştırma: 2026-11-29)
-Ortam notu: Codespaces/bu bulut kapsülü **GPU'suz** (4 çekirdek CPU, 15 GB RAM). Replicate/fal/pytorch.org bu kapsülden erişilemiyordu; PyPI ve Hugging Face erişilebilirdi.
+# GITHUB DEPENDENCIES (2026-11-29)
+Ayrıntılı inceleme: `docs/REPO_REVIEW.md` · lisanslar: `LICENSE_AUDIT.md` · donanım: `docs/HARDWARE.md`
 
-## Kurulu ve çalışıyor (CPU, ücretsiz)
-| Proje | Rol | Lisans (okundu) | Durum |
-|---|---|---|---|
-| FFmpeg | render, ses, altyazı, efekt | LGPL ağırlıklı | **test edildi** |
-| librosa | BPM/bölüm/enerji | (doğrulanmadı) | **test edildi** |
-| faster-whisper (+`medium` model) | söz transkripsiyonu | MIT | **test edildi** (rap'te hatalı kelimeler var; elle düzeltme şart) |
-| diffusers + SD 1.5 + LCM-LoRA | arka plan görselleri (CPU ~25 sn/görsel) | SD1.5: CreativeML OpenRAIL-M (HF etiketi) | **test edildi** |
-| skytnt/anime-seg (ONNX) | çizgi karakteri arka plandan kesme | Apache-2.0 (HF etiketi) | **test edildi** |
-| rembg | genel arka plan kaldırma | MIT | kuruldu, kullanılmıyor (modeli GitHub releases'ten indirir; erişim doğrulanmadı) |
+## Kullanılıyor ve test edildi (CPU, ücretsiz)
+| Proje | Rol |
+|---|---|
+| FFmpeg | tüm render, efekt, QC ölçümleri (blackdetect/freezedetect/ebur128) |
+| OneShot MV `beat.py` (MIT, vendored) | ritim ızgarası, ölçü başları, bölümler, drop |
+| librosa | vokal aralığı tahmini, yoğunluk eğrisi |
+| diffusers + SD 1.5 + LCM-LoRA | arka plan görselleri (CPU ~25 sn) |
+| anime-seg (ONNX, Apache-2.0) | karakter kesme (siluet/kesit sağlayıcısı) |
+| OpenCV 4.10 | QC yüz taraması (stilize yüzde kalibrasyon başarısız → n/a) |
+| ComfyUI (GPL-3.0, ayrı servis) | GPU köprüsü istemcisi; yerel CPU sunucuya karşı denendi |
+| faster-whisper (`medium`) | söz çıkarma (rap'te hatalı kelimeler; elle düzeltme şart) |
 
-## GPU gerektirir — bu kapsülde ÇALIŞMAZ (okunan README verileri)
-| Proje | Lisans | Not |
-|---|---|---|
-| MuseTalk (dudak senk.) | MIT (kod) | NVIDIA GPU şart; 4 GB'lık dizüstü GPU'da 8 sn video ≈ 5 dk → 176 sn şarkı ≈ 2 saat. Ağırlık/bağımlılık lisansları ayrıca doğrulanmalı. |
-| SadTalker | Apache-2.0 (README: ticari kısıt kaldırıldı; üçüncü taraf bileşenler hariç) | Gerçek yüz için eğitilmiş; çizgi/3B karakterde zayıf olması beklenir (test edilmedi). |
-| Wan2.1 (video) | Apache-2.0 | T2V-1.3B ≈ 8 GB VRAM; RTX 4090'da 5 sn 480p ≈ 4 dk. |
-| LTX-Video | Apache-2.0 kod; model OpenRAIL-M (README) | GPU gerekir. |
-| AnimateDiff | Apache-2.0 | GPU gerekir. |
-| LivePortrait | MIT (kod) | GPU önerilir; insightface ağırlıklarının lisansı ayrıca kontrol edilmeli. |
-| ComfyUI | GPL-3.0 | Orkestratör; asıl iş GPU'da. |
-| **Wav2Lip** | **Yalnızca araştırma/kişisel (README)** | **Ticari kullanıma uygun değil — kullanma.** |
-| FLUX.1-schnell | Apache-2.0 (HF) | 12B parametre; 15 GB RAM'li CPU'da pratik değil. |
-| SDXL-Turbo | HF etiketi "other" | Lisansı belirsiz — kullanılmadı. |
+## Kuruldu / doğrulandı, hatta bağlı değil
+OpenKatana (Apache-2.0): `doctor` hazır, örnek render çalıştı. Planlanan bağlama: `katana_finish`.
 
-## Gerçek dudak senkronizasyonu / karakter animasyonu için yollar
-1. **GPU'lu bulut** (Colab/RunPod/Modal/HF Spaces ZeroGPU vb.) üzerinde MuseTalk veya Wan2.1 çalıştırıp stüdyoya `Provider` olarak bağlamak (ücretli/kredi).
-2. **ElevenLabs bağlayıcısı** (bu oturumda mevcut): görsel, video ve lipsync modelleri sunuyor; kullanıcının kredisini harcar → onay gerekir. Henüz çağrılmadı, fiyatlar bilinmiyor.
-3. **Replicate**: kodu hazır (`providers/replicate_provider.py`) ama kapsül ağı engelliyor; Codespaces'ten çalışabilir (test edilmedi).
+## GPU gerektirir (burada çalışmaz)
+OneShot MV iş akışları (LTX-2.3, Krea 2), Music-Canvas (MiniMax H3), MuseTalk, SadTalker, Wan2.1, LTX-Video, AnimateDiff. Yol: `docs/GPU_CLOUD.md`.
+
+## Kullanılmıyor
+Remotion (ücretli kademe), Wav2Lip (yalnızca araştırma lisansı), MoviePy (FFmpeg yeterli), SDXL-Turbo (lisans belirsiz), FLUX.1-schnell (12B, CPU'da pratik değil).

@@ -26,3 +26,17 @@ Replicate üzerinden çalışan her modelin kendi lisansı vardır (ticari izin 
 | Wav2Lip (açık kaynak) | Yalnızca araştırma/akademik/kişisel | **Ticari klipte kullanma.** |
 | Wan2.1, LTX-Video kodu, AnimateDiff | Apache-2.0 | Model ağırlıkları ayrı lisanslı olabilir (LTX: OpenRAIL-M). |
 | SDXL-Turbo | "other" | Belirsiz, kullanılmadı. |
+
+## 5 referans proje + GPU modelleri (2026-11-29) — ayrıntı: `docs/REPO_REVIEW.md`
+| Bileşen | Okunan lisans | Not |
+|---|---|---|
+| OneShot MV (kod) | MIT | `fv/beat.py` bu depoya **alındı** (`backend/app/vendor/oneshotmv/`, LICENSE ile) |
+| Music-Canvas (kod) | MIT | alınmadı; demo videoları MIT dışı |
+| OpenKatana | Apache-2.0 (+THIRD_PARTY_NOTICES: yüz modeli, fontlar) | kuruldu, bağlanmadı |
+| music-video-maker | MIT | alınmadı; Remotion lisansı ayrıca (ücretli kademe) |
+| music2visual | Apache-2.0 | alınmadı |
+| LTX-2.3 / Krea 2 | topluluk lisansları (10 M USD gelir sınırı, etiketleme vb.) | GPU yolu, indirilmedi |
+| SyncNet | araştırma kullanımı | ticari klipte kullanmadan önce doğrula |
+| MiniMax H3 | bölge dışlamalı topluluk sözleşmesi | kullanılmıyor |
+| SD 1.5 (CreativeML OpenRAIL-M) | kullanılıyor | zararlı içerik kısıtları geçerli |
+| opencv-python-headless 4.10 | (doğrulanmadı) | Apache-2.0 olduğu bilinir, depoya dahil değil |

@@ -1,0 +1,19 @@
+{
+ "id": "bailaora",
+ "name": "Bailaora (dansçı)",
+ "kind": "story",
+ "fictional": true,
+ "identity": {
+  "appearance": "always a faceless backlit silhouette",
+  "outfit": "flowing red silk dress",
+  "palette": [
+   "#7A1E1E",
+   "#C8501E"
+  ]
+ },
+ "reference_images": [],
+ "consistency_rules": [
+  "yüz asla görünmez",
+  "kırmızı ipek elbise her sahnede aynı"
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "ebo",
+ "name": "EBO",
+ "kind": "artist",
+ "fictional": true,
+ "identity": {
+  "age": "30-35",
+  "hair": "hafif sarışın, zarif",
+  "eyes": "duygusal, ifadeli",
+  "body": "zarif duruş",
+  "outfit": "zarif, modern, ölçülü ve kapalı kıyafetler (açık/dekolteli kıyafet YOK)",
+  "distinguishing": "",
+  "palette": [
+   "#F2E6D8",
+   "#C9A27A",
+   "#3A2E39"
+  ],
+  "mood": "zarif, duygusal, sinematik"
+ },
+ "reference_images": [
+  "artists/ebo/references/primary.png"
+ ],
+ "consistency_rules": [
+  "Yüz, saç, göz, vücut, yaş görünümü ve kıyafet stili tüm sahnelerde aynı kalır",
+  "Gerçek insan değil; tamamen kurgusal animasyon karakteri",
+  "Her üretimde references/ klasöründeki görseller referans olarak kullanılır"
+ ],
+ "extra_rules": [
+  "EBO: açık/dekolteli kıyafet yok",
+  ""
+ ]
+}

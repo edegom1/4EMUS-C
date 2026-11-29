@@ -1,0 +1,32 @@
+{
+ "id": "edo-demir",
+ "name": "EDO DEMİR",
+ "kind": "artist",
+ "fictional": true,
+ "identity": {
+  "age": "genç (20'ler)",
+  "hair": "hafif sarışın, kısa modern kesim",
+  "eyes": "keskin, kendinden emin bakış",
+  "body": "atletik, orta boy",
+  "outfit": "siyah modern sokak kıyafetleri (hoodie, bomber, kargo pantolon)",
+  "distinguishing": "bıyıksız, sakalsız",
+  "palette": [
+   "#0B0B0F",
+   "#F5C84C",
+   "#E8E8EE"
+  ],
+  "mood": "karizmatik, enerjik"
+ },
+ "reference_images": [
+  "artists/edo-demir/references/primary.png"
+ ],
+ "consistency_rules": [
+  "Yüz, saç, göz, vücut, yaş görünümü ve kıyafet stili tüm sahnelerde aynı kalır",
+  "Gerçek insan değil; tamamen kurgusal animasyon karakteri",
+  "Her üretimde references/ klasöründeki görseller referans olarak kullanılır"
+ ],
+ "extra_rules": [
+  "",
+  ""
+ ]
+}

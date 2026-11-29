@@ -1,0 +1,22 @@
+{
+ "artist": "edo-demir",
+ "default_style": "night-city-drama",
+ "face_policy_default": "title-only",
+ "face_policy_note": "title-only: yüz yalnızca açılış başlık görselinde; free: yüz serbest (dudak senkronizasyonu aracı gerekir)",
+ "title_card": {
+  "layout": "face-left/title-right",
+  "accent": "#F5C84C"
+ },
+ "palette": [
+  "#0B0B0F",
+  "#F5C84C",
+  "#E8E8EE"
+ ],
+ "camera_style": "hareketli, handheld, düşük açı, hızlı kesmeler",
+ "outputs": [
+  "16:9 full",
+  "9:16 full",
+  "15-30s promo"
+ ],
+ "status": "edo-demir: song-001 ile test edildi; diğerleri: şablon yazıldı, henüz klip üretilmedi"
+}

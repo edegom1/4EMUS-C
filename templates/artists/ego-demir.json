@@ -1,0 +1,22 @@
+{
+ "artist": "ego-demir",
+ "default_style": "pop-neon-city",
+ "face_policy_default": "free",
+ "face_policy_note": "title-only: yüz yalnızca açılış başlık görselinde; free: yüz serbest (dudak senkronizasyonu aracı gerekir)",
+ "title_card": {
+  "layout": "face-left/title-right",
+  "accent": "#2E6BFF"
+ },
+ "palette": [
+  "#FFFFFF",
+  "#2E6BFF",
+  "#12203F"
+ ],
+ "camera_style": "akıcı jib/crane, dans odaklı geniş planlar, parlak renk",
+ "outputs": [
+  "16:9 full",
+  "9:16 full",
+  "15-30s promo"
+ ],
+ "status": "edo-demir: song-001 ile test edildi; diğerleri: şablon yazıldı, henüz klip üretilmedi"
+}

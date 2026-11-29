@@ -1,0 +1,55 @@
+{
+ "id": "pop-neon-city",
+ "status": "authored",
+ "source": "EGO DEMİR kimliğinden (pop)",
+ "traits": [
+  "renkli neon şehir",
+  "enerjik",
+  "dans sahnesi"
+ ],
+ "palette": [
+  "#12203F",
+  "#2E6BFF",
+  "#FFFFFF",
+  "#FF4FA3"
+ ],
+ "grade": "neon",
+ "fx": {
+  "grain": 0.15,
+  "particles": true,
+  "transition": "flash"
+ },
+ "cut_bars": {
+  "low": 4,
+  "medium": 2,
+  "high": 1
+ },
+ "continuity": "neon-lit modern city, blue and pink lights, wet streets, dance floor haze",
+ "beats": [
+  {
+   "role": "establish",
+   "location": "skyline",
+   "camera": "slow push-in",
+   "plate": "modern city skyline at dusk with neon signs, blue and pink glow, no people, no faces, no text"
+  },
+  {
+   "role": "build",
+   "location": "street",
+   "camera": "slow tracking",
+   "plate": "neon-lit wet street at night, colorful reflections, no people, no faces, no text"
+  },
+  {
+   "role": "climax",
+   "location": "floor",
+   "camera": "orbit",
+   "plate": "empty dance floor with colored spotlights and haze, glittering, no people, no faces, no text"
+  },
+  {
+   "role": "release",
+   "location": "rooftop",
+   "camera": "slow pull-back",
+   "plate": "rooftop terrace at sunset overlooking the city, warm light, no people, no faces, no text"
+  }
+ ],
+ "plate_suffix": "neon blue and pink palette"
+}

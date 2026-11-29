@@ -1,0 +1,15 @@
+{
+ "id": "gitarci",
+ "name": "Gitarcı",
+ "kind": "story",
+ "fictional": true,
+ "identity": {
+  "appearance": "only hands and guitar visible",
+  "outfit": "dark sleeves, brass ring"
+ },
+ "reference_images": [],
+ "consistency_rules": [
+  "yüz görünmez",
+  "aynı gitar"
+ ]
+}

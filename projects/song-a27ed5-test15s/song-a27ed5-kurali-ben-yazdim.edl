@@ -1,0 +1,22 @@
+TITLE: Kuralı Ben Yazdım
+FCM: NON-DROP FRAME
+
+001  S01_clip V     C        00:00:00:00 00:00:05:02 00:00:00:00 00:00:05:02
+* FROM CLIP NAME: S01_clip.mp4
+* COMMENT: title title
+
+002  S02_clip V     C        00:00:00:00 00:00:02:00 00:00:05:02 00:00:07:02
+* FROM CLIP NAME: S02_clip.mp4
+* COMMENT: establish high
+
+003  S03_clip V     C        00:00:00:00 00:00:02:00 00:00:07:02 00:00:09:02
+* FROM CLIP NAME: S03_clip.mp4
+* COMMENT: build high
+
+004  S04_clip V     C        00:00:00:00 00:00:02:00 00:00:09:02 00:00:11:02
+* FROM CLIP NAME: S04_clip.mp4
+* COMMENT: climax high
+
+005  S05_clip V     C        00:00:00:00 00:00:03:23 00:00:11:02 00:00:15:00
+* FROM CLIP NAME: S05_clip.mp4
+* COMMENT: release high
