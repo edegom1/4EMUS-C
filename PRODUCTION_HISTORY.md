@@ -38,3 +38,6 @@ Edo'nun yüzü yalnızca açılış başlık görselinde (şarkı adıyla); sonr
 
 ## Oturum 4 — 4E-MUSIC-VIDEO-ENGINE
 5 referans repo incelendi (`docs/REPO_REVIEW.md`). OneShot MV `beat.py` vendor edildi; `structure/cutplan/story/qc/edl/engine/cli/hardware` ve `comfyui` sağlayıcısı yazıldı. Klasör yapısı istenen düzene getirildi. **15 sn test klibi**: önizleme QC → 1080p QC geçti (boyut, süre 15.00/15.00, 375 kare, siyah/donma yok, ses kaynağa göre korunmuş, kesimlerin 4/4'ü vuruşa ±60 ms). İlk QC turunda ses kontrolü kaynağın 0 dBFS tepeli masterını klip hatası saydı; kontrol "kaynağa göre korunmuş mu" olarak düzeltildi. ComfyUI istemcisi yerel CPU ComfyUI'a karşı denendi. OpenKatana kuruldu, `doctor` ve örnek render çalıştı; hatta bağlanmadı. Birim testleri: 7 geçti.
+
+## Oturum 5 — stil referansı ekran görüntüleri
+Kullanıcı 3 ekran görüntüsü verdi (stilize 3B kısa film). `storybook-3d-street` stil şablonu yazıldı; 15 sn test klibi CLI ile baştan sona üretildi (`make test-clip` akışı): önizleme QC → 1080p QC geçti. Sonuç: pastel renkli masalsı sokak plakaları + kamera/efekt; ifadeli karakter animasyonu yok.

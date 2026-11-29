@@ -1,0 +1,29 @@
+{
+ "id": "storybook-3d-street",
+ "status": "authored",
+ "source": "Kullanıcının paylaştığı 3 ekran görüntüsünden (stilize 3B kısa film, 5:18) benim çıkardığım gözlemler. Sahneler, karakterler, kompozisyonlar ve köşedeki imza KOPYALANMAZ; yalnızca genel görsel dil alınır.",
+ "traits": [
+  "stilize 3B CG kısa film estetiği, temiz geometri, yumuşak global aydınlatma",
+  "pastel + doygun palet: somon/mercan, nane yeşili, lacivert cam, hardal sarısı, tuğla kırmızısı",
+  "alçak sıcak güneş, uzun yumuşak gölgeler",
+  "sıra evler, dükkân cepheleri, çizgili tentler, renkli kapılar; mahalle sokağı masal gibi",
+  "yansıma/ayna motifi (farklı biçimli aynalar, çatlak ayna)",
+  "abartılı fizik ve mizah (rüzgârda uçan şemsiye, eğilen figür)",
+  "karikatürize oranlar ve çok ifadeli karakterler (bu projede yüz kuralı nedeniyle arkadan/uzaktan)",
+  "geniş 16:9 kadraj, hafif vinyet, bazen bölünmüş ekran (iki sahne yan yana)"
+ ],
+ "palette": ["#E8806B", "#7FC8B5", "#1C2E6B", "#F2C230", "#8E2F3A"],
+ "grade": "warm",
+ "fx": {"grain": 0.1, "particles": false, "transition": "flash"},
+ "cut_bars": {"low": 4, "medium": 2, "high": 1},
+ "plate_suffix": "pastel and saturated colors, smooth CG render, soft global illumination, warm low golden sun, long soft shadows",
+ "continuity": "one charming colorful neighbourhood street: pastel townhouses, a yellow front door, mint striped awning, a round mirror, an umbrella, warm golden afternoon light",
+ "beats": [
+  {"role": "establish", "location": "townhouses", "camera": "slow push-in", "plate": "stylized 3D animated film still, charming row of colorful pastel townhouses with a yellow front door and iron railing steps, warm low afternoon sun, long soft shadows, no people"},
+  {"role": "build", "location": "shopfront", "camera": "slow tracking", "plate": "stylized 3D animated film still, corner shop front with large blue glass windows, mint green striped awning, coral and teal walls, empty sidewalk, trash bin, no people"},
+  {"role": "build", "location": "mirror-wall", "camera": "slow push-in", "plate": "stylized 3D animated film still, pastel blue wall covered with mirrors of different shapes round oval rectangular one cracked, next to a brick red door, reflections, no people"},
+  {"role": "climax", "location": "umbrella-wind", "camera": "fast push-in", "plate": "stylized 3D animated film still, a dark umbrella caught by a strong gust flying through the air on a colorful street, swirling leaves, motion blur, no people"},
+  {"role": "climax", "location": "leaning-figure", "camera": "orbit", "plate": "stylized 3D animated film still, tiny cartoon figure seen from far behind leaning hard against strong wind holding an umbrella on a pastel street, dramatic angle"},
+  {"role": "release", "location": "golden-door", "camera": "slow pull-back", "plate": "stylized 3D animated film still, quiet colorful street at golden hour, a single yellow door and a wall lantern, one fallen leaf on the steps, peaceful, no people"}
+ ]
+}

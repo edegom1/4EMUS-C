@@ -21,7 +21,8 @@ Gemini'de üretilen hazır şarkıları (WAV/MP3/M4A/FLAC) 4E MUSIC'in 4 sabit a
 - Donanım: GPU yok (`docs/HARDWARE.md`) → profil `cpu-only`.
 - 15 sn test klibi (`projects/song-a27ed5-test15s/`): flamenko-drama stili, Edo yüzü yalnızca başlıkta, 1080p, önizleme+tam QC geçti. Gerçek animasyon/lipsync yok.
 - song-001 "Kuralı Ben Yazdım" (176 sn): sözler şüpheli satırlar içeriyor (`projects/song-001-kurali-ben-yazdim/UNCERTAIN_LINES.md`); taslaklar ücretsiz CPU ile.
-- Stil şablonları kullanıcı tarifinden yazıldı (Sagopa Kajmer – Galiba referansı **izlenemedi**: YouTube bu ortamdan erişilemiyor).
+- **Stil referansı (kullanıcının ekran görüntüleri, 2026-11-29):** stilize 3B kısa film estetiği: pastel+doygun renkler, sıcak alçak güneş, renkli sıra evler/dükkân cepheleri, ayna motifi, abartılı fizik/mizah, ifadeli karikatürize karakterler. Şablon: `templates/styles/storybook-3d-street.json` (kendi gözlemlerim; sahneler/karakterler/imza kopyalanmaz). `flamenco-drama` ise kullanıcının metin tarifinden yazılmıştı (Sagopa Kajmer videosu YouTube erişimi olmadığı için izlenemedi); hangisinin istenen stil olduğu kullanıcıyla netleşmeli.
+- `projects/song-ca8cd7-test15s-storybook/`: aynı 15 sn pencere, storybook stili, CLI baştan sona çalıştı, QC geçti. Eksik: karakter oyunculuğu (GPU gerekir).
 
 ## Bilinen sınırlar
 Gerçek animasyon ve dudak senkronizasyonu GPU gerektirir (`docs/GPU_CLOUD.md`). OpenKatana kuruldu/doğrulandı ama render hattına bağlı değil. Replicate, YouTube, S3, LLM yönetmen, OneShot MV/LTX iş akışları canlı test edilmedi. Söz hizalama (Demucs+Whisper+stable-ts) planlı. Yüz-kimlik ve lipsync QC araçları kurulu değil. 4K yok (896×504 kaynak). QC'deki yüz dedektörü stilize yüzü bulamıyor → yüz kuralı plan düzeyinde garanti.
