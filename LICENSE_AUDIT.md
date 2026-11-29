@@ -1,0 +1,18 @@
+# LICENSE AUDIT
+Lisans metinleri 2026-11-29'da `raw.githubusercontent.com` üzerinden okundu (ilk satırlar). **Hukuki tavsiye değildir**; ticari kullanımdan önce tam metni ve model ağırlıklarının ayrı lisanslarını kontrol et.
+
+| Proje | Okunan lisans | Ticari kullanım notu |
+|---|---|---|
+| ComfyUI | GPL-3.0 | Ayrı servis olarak çalıştırmak ve API ile konuşmak genelde kodumuzu GPL'e bağlamaz; ComfyUI'ı değiştirip dağıtırsan GPL gerekir. Modellerin lisansı ayrı. |
+| MuseTalk | MIT (Tencent Music) | Kod MIT. Kullandığı model ağırlıkları/bağımlılıkları ayrı koşullar taşıyabilir — kontrol et. |
+| SadTalker | Apache-2.0 "üçüncü taraf bileşenler hariç" | Hariç tutulan bileşenlerin listesini LICENSE dosyasında oku. |
+| Remotion | Özel lisans: bireyler/küçük şirketler ücretsiz, belirli büyüklükteki kâr amaçlı şirketler için ücretli şirket lisansı | **Kullanılmıyor.** |
+| MoviePy | MIT | Serbest. |
+| OpenTimelineIO | Apache-2.0 | Serbest. |
+| openai/whisper | MIT | Serbest (model ağırlıkları dahil olarak yayımlanmıştır; yine de kontrol et). |
+| faster-whisper | MIT | Serbest. |
+| FFmpeg | Çoğunlukla LGPL-2.1+; bazı opsiyonel parçalar GPL | Sistem `ffmpeg` binary'si çağrılıyor (linkleme yok). Kullanılan derlemenin `--enable-gpl` olup olmadığına dikkat et; libx264 GPL'dir (bu derlemede kullanılıyor). |
+| librosa | (PyPI paketi — lisansı bu oturumda doğrulanmadı) | Dağıtımdan önce doğrula. |
+
+## Ücretli servisler
+Replicate üzerinden çalışan her modelin kendi lisansı vardır (ticari izin dahil). Bir model seçmeden önce model sayfasındaki lisansı oku; `REPLICATE_*_MODEL` bilerek boş/yapılandırılabilir bırakıldı.

@@ -1,0 +1,8 @@
+{
+  "name": "4E Music Studio",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": { "ghcr.io/devcontainers/features/node:1": { "version": "22" }, "ghcr.io/devcontainers-contrib/features/ffmpeg-apt-get:1": {} },
+  "postCreateCommand": "pip install -r backend/requirements.txt pytest && cd frontend && npm install && npm run build",
+  "forwardPorts": [8000],
+  "containerEnv": { "STORAGE_DIR": "/workspaces/4E-MUSIC-STUDIO/storage" }
+}

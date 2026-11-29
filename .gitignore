@@ -1,0 +1,21 @@
+storage/
+node_modules/
+dist/
+__pycache__/
+.venv/
+*.pyc
+.env
+# Medya asla git'e girmez
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.mp4
+*.mov
+artists/*/references/*.png
+artists/*/references/*.jpg
+artists/*/references/*.jpeg
+songs/*/audio/
+songs/*/renders/
+songs/*/shorts/
+songs/*/scenes/

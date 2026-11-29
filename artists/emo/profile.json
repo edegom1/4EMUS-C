@@ -1,0 +1,37 @@
+{
+  "name": "EMO",
+  "role": "Arabesk",
+  "gender": "male",
+  "age": "olgun",
+  "hair": "koyu, düzgün taranmış",
+  "eyes": "yorgun, derin",
+  "body": "olgun, orta yapılı",
+  "outfit": "koyu renk klasik kıyafetler (ceket, gömlek)",
+  "palette": [
+    "#14100E",
+    "#7A5C3A",
+    "#9AA4B2"
+  ],
+  "genre_keywords": [
+    "arabesk",
+    "fantezi",
+    "slow"
+  ],
+  "mood": "hüzünlü, dramatik, duygusal",
+  "visual_world": [
+    "yağmurlu şehir",
+    "gece manzarası",
+    "boş meyhane/kafe",
+    "köprü",
+    "eski sahne"
+  ],
+  "camera_style": "yavaş, yakın yüz çekimleri, sığ alan derinliği",
+  "id": "emo",
+  "distinguishing": "BIYIKLI VE SAKALLI (karakter kimliğinin parçası, her sahnede korunmalı)",
+  "fictional_animation_character": true,
+  "consistency_rules": [
+    "Yüz, saç, göz, vücut, yaş görünümü ve kıyafet stili tüm sahnelerde aynı kalır",
+    "Gerçek insan değil; tamamen kurgusal animasyon karakteri",
+    "Her üretimde references/ klasöründeki görseller referans olarak kullanılır"
+  ]
+}

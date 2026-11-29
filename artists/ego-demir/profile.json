@@ -1,0 +1,37 @@
+{
+  "name": "EGO DEMİR",
+  "role": "Pop",
+  "gender": "male",
+  "age": "genç (Edo'dan biraz daha genç)",
+  "hair": "koyu renkli, hafif dalgalı",
+  "eyes": "sıcak, koyu",
+  "body": "zayıf-atletik",
+  "outfit": "modern beyaz ve mavi kıyafetler",
+  "palette": [
+    "#FFFFFF",
+    "#2E6BFF",
+    "#12203F"
+  ],
+  "genre_keywords": [
+    "pop",
+    "dance",
+    "electropop"
+  ],
+  "mood": "neşeli, romantik, enerjik",
+  "visual_world": [
+    "modern şehir",
+    "renkli ışıklar",
+    "sahne",
+    "sahil yolu",
+    "gün batımı terası"
+  ],
+  "camera_style": "akıcı jib/crane, dans odaklı geniş planlar, parlak renk",
+  "id": "ego-demir",
+  "distinguishing": "bıyıksız, sakalsız",
+  "fictional_animation_character": true,
+  "consistency_rules": [
+    "Yüz, saç, göz, vücut, yaş görünümü ve kıyafet stili tüm sahnelerde aynı kalır",
+    "Gerçek insan değil; tamamen kurgusal animasyon karakteri",
+    "Her üretimde references/ klasöründeki görseller referans olarak kullanılır"
+  ]
+}

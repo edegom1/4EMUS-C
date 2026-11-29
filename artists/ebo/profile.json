@@ -1,0 +1,37 @@
+{
+  "name": "EBO",
+  "role": "Pop",
+  "gender": "female",
+  "age": "30-35",
+  "hair": "hafif sarışın, zarif",
+  "eyes": "duygusal, ifadeli",
+  "body": "zarif duruş",
+  "outfit": "zarif, modern, ölçülü ve kapalı kıyafetler (açık/dekolteli kıyafet YOK)",
+  "palette": [
+    "#F2E6D8",
+    "#C9A27A",
+    "#3A2E39"
+  ],
+  "genre_keywords": [
+    "pop",
+    "ballad",
+    "soft pop"
+  ],
+  "mood": "zarif, duygusal, sinematik",
+  "visual_world": [
+    "şık iç mekanlar",
+    "cam cepheli bina",
+    "bahçe",
+    "loş sahne",
+    "konser salonu"
+  ],
+  "camera_style": "sinematik, yavaş dolly, yüz ifadesi yakın planları",
+  "id": "ebo",
+  "distinguishing": "",
+  "fictional_animation_character": true,
+  "consistency_rules": [
+    "Yüz, saç, göz, vücut, yaş görünümü ve kıyafet stili tüm sahnelerde aynı kalır",
+    "Gerçek insan değil; tamamen kurgusal animasyon karakteri",
+    "Her üretimde references/ klasöründeki görseller referans olarak kullanılır"
+  ]
+}

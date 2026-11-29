@@ -1,0 +1,38 @@
+{
+  "name": "EDO DEMİR",
+  "role": "Rap",
+  "gender": "male",
+  "age": "genç (20'ler)",
+  "hair": "hafif sarışın, kısa modern kesim",
+  "eyes": "keskin, kendinden emin bakış",
+  "body": "atletik, orta boy",
+  "outfit": "siyah modern sokak kıyafetleri (hoodie, bomber, kargo pantolon)",
+  "palette": [
+    "#0B0B0F",
+    "#F5C84C",
+    "#E8E8EE"
+  ],
+  "genre_keywords": [
+    "rap",
+    "hiphop",
+    "trap",
+    "drill"
+  ],
+  "mood": "karizmatik, enerjik",
+  "visual_world": [
+    "gece şehri",
+    "sokak ışıkları",
+    "neon tabelalar",
+    "çatı katı",
+    "metro çıkışı"
+  ],
+  "camera_style": "hareketli, handheld, düşük açı, hızlı kesmeler",
+  "id": "edo-demir",
+  "distinguishing": "bıyıksız, sakalsız",
+  "fictional_animation_character": true,
+  "consistency_rules": [
+    "Yüz, saç, göz, vücut, yaş görünümü ve kıyafet stili tüm sahnelerde aynı kalır",
+    "Gerçek insan değil; tamamen kurgusal animasyon karakteri",
+    "Her üretimde references/ klasöründeki görseller referans olarak kullanılır"
+  ]
+}
