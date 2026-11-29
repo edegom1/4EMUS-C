@@ -66,6 +66,49 @@ def make_ass(lines: list[dict], scene_start: float, W: int, H: int, dest: Path):
         encoding="utf-8")
 
 
+def _kin_scale(tau: float, disp: float) -> float:
+    """Text scale (percent) tau seconds after the event started: quick ease-out pop 88->100, then a very slow grow to 104."""
+    if tau < 0.3:
+        return 88 + 12 * (1 - (1 - max(0.0, tau) / 0.3) ** 2)
+    return 100 + 4 * min(1.0, (tau - 0.3) / max(0.2, disp - 0.3))
+
+
+def make_kinetic_ass(events: list[dict], scene_start: float, scene_end: float, W: int, H: int, dest: Path, glow_bgr: str = "30C2F2"):
+    """Kinetic typography for one segment. An event that continues across a scene cut gets NO new fade-in/out at the cut,
+    and its scale continues from where it was, so a phrase never flickers at an edit point."""
+    ev = []
+    for e in events:
+        a, b = max(e["start"], scene_start), min(e["end"], scene_end)
+        if b - a < 0.02:
+            continue
+        p = e["pos"]
+        if W < H:   # vertical crop of the 16:9 master: re-centre inside the safe middle strip
+            x, y, fs = W // 2, int(H * 0.2), int(p["fs"] * 0.62)
+        else:
+            x, y, fs = p["x"], p["y"], p["fs"]
+        text = "\\N".join(p["lines"])
+        disp = e["end"] - e["start"]
+        t0, t1 = a - e["start"], b - e["start"]
+        dur_ms = int((b - a) * 1000)
+        fin = 260 if e["start"] >= scene_start else 0
+        fout = 420 if e["end"] <= scene_end + 1e-6 else 0
+        s0, s1 = _kin_scale(t0, disp), _kin_scale(t1, disp)
+        if e["start"] >= scene_start:
+            motion = f"\\fscx{s0:.0f}\\fscy{s0:.0f}\\t(0,300,0.5,\\fscx100\\fscy100)\\t(300,{max(dur_ms, 301)},\\fscx{s1:.1f}\\fscy{s1:.1f})"
+        else:
+            motion = f"\\fscx{s0:.1f}\\fscy{s0:.1f}\\t(0,{dur_ms},\\fscx{s1:.1f}\\fscy{s1:.1f})"
+        base = f"\\an5\\pos({x},{y})\\fs{fs}\\fad({fin},{fout}){motion}"
+        # layer 0: thin soft glow; layer 1: crisp white text with outline + drop shadow
+        ev.append(f"Dialogue: 0,{_ass_time(a - scene_start)},{_ass_time(b - scene_start)},Kin,,0,0,0,,{{{base}\\bord9\\blur14\\3c&H{glow_bgr}&\\3a&H78&\\1a&HFF&\\shad0}}{text}")
+        ev.append(f"Dialogue: 1,{_ass_time(a - scene_start)},{_ass_time(b - scene_start)},Kin,,0,0,0,,{{{base}\\bord3\\3c&H101010&\\shad4\\4c&H000000&\\4a&H70&}}{text}")
+    dest.write_text(
+        f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 2\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\n"
+        "Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n"
+        "Style: Kin,Inter,100,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,1,0,0,0,100,100,2,0,1,3,4,5,40,40,40,1\n\n"
+        "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n" + "\n".join(ev) + "\n",
+        encoding="utf-8")
+
+
 def segment_key(clip: Path, frames: int, fx: dict, lines: list[dict], start: float, W: int, H: int, version: int) -> str:
     st = clip.stat()
     payload = json.dumps([str(clip), st.st_size, int(st.st_mtime), frames, fx, lines, round(start, 2), W, H, version], sort_keys=True)
@@ -126,7 +169,10 @@ def render_segment(clip: Path, frames: int, fx: dict, lines: list[dict], scene_s
         last = "v1"
     if subtitles and lines:
         ass = out_dir / f"seg{n:03d}_{key}.ass"
-        make_ass(lines, scene_start, W, H, ass)
+        if lines[0].get("kinetic"):
+            make_kinetic_ass(lines, scene_start, scene_start + frames / FPS, W, H, ass)
+        else:
+            make_ass(lines, scene_start, W, H, ass)
         fc += f";[{last}]ass='{ass}':fontsdir={FONTS}[v2]"
         last = "v2"
     fc += f";[{last}]format=yuv420p[vout]"

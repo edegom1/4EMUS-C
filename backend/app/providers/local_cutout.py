@@ -36,6 +36,8 @@ class LocalCutout(LocalMotion):
             return (x, f"H*({y0}+0.05*sin(2*PI*t*0.7))", f"{a.get('rot', .22)}*sin(2*PI*t*0.9)")
         base = float(a.get("base", .93))
         feet = f"H*{base}"
+        if m == "static":
+            return f"W*{x0}", feet, "0"
         if m == "walk":
             return x, f"{feet}-{0.07 * hpx:.1f}*abs(sin(PI*t*{hz / 2:.3f}))", f"0.05*sin(PI*t*{hz / 2:.3f})"
         if m == "hop":

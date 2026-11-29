@@ -13,7 +13,8 @@ Sistem hafızası için önce `PROJECT_MEMORY.md`; kurulum için `INSTALLATION_G
 | FFmpeg montaj: renk, grain, glow, beat zoom'u, geçiş, hız | Replicate/YouTube yükleme (canlı API'de test edilmedi) |
 | Düşük çözünürlüklü önizleme → **kalite kontrolü kapısı** → tam render | Söz hizalama (Demucs+Whisper) — planlı |
 | QC: siyah kare, donma, süre, kare sayısı, ses, vuruş uyumu, geçiş | Yüz-kimlik tutarlılığı ve lipsync QC'si (araç kurulu değil) |
-| 16:9, 9:16, tanıtım çıktıları, EDL, storyboard, rapor | |
+| 16:9, 9:16, tanıtım çıktıları, EDL, SRT, storyboard, rapor | |
+| **Kinetik tipografi**: BÜYÜK HARF, Türkçe doğru, vokale/vuruşa oturmuş, 1,5-3 sn, yüz kapatmaz (`docs/KINETIC_TYPOGRAPHY.md`) | Kelime düzeyinde söz hizalama (satır/cümle düzeyi var) |
 | ComfyUI köprüsü (gerçek sunucuya karşı denendi) | OneShot MV/LTX iş akışları (GPU yok) |
 
 ## Klasörler

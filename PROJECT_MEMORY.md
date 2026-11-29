@@ -26,6 +26,8 @@ Gemini'de üretilen hazır şarkıları (WAV/MP3/M4A/FLAC) 4E MUSIC'in 4 sabit a
 
 - **Arka plan klibi (istek: şarkı çalarken arkada izlenecek, şarkıdan bağımsız, çizgi karakterli, dudak hareketi yok):** `projects/song-4d8c51-arka-plan-klibi/` — 176,08 sn, 22 sahne, "Uçurtma Günü" (stil `cartoon-street-story`), QC geçti. Kadro `characters/{juno,pip,ollie}/body.png` + `characters/props/` (bir kez üretildi, her klipte yeniden kullanılır). Yeni arka plan klibi: `make full-clip ... STYLE=cartoon-street-story` (önce aynı stille `test-clip` kapısı).
 
+- **Kinetik tipografi eklendi** (`docs/KINETIC_TYPOGRAPHY.md`): `python -m app.cli typography <proje> <sozler.json> [--static-characters]`; song-4d8c51 klibi sabit karakterler + büyük harfli sözlerle yeniden render edildi, QC geçti. Kullanıcı kararı: karakterler HAREKET ETMEZ (cartoon-street-story `static_characters: true`).
+
 ## Bilinen sınırlar
 Gerçek animasyon ve dudak senkronizasyonu GPU gerektirir (`docs/GPU_CLOUD.md`). OpenKatana kuruldu/doğrulandı ama render hattına bağlı değil. Replicate, YouTube, S3, LLM yönetmen, OneShot MV/LTX iş akışları canlı test edilmedi. Söz hizalama (Demucs+Whisper+stable-ts) planlı. Yüz-kimlik ve lipsync QC araçları kurulu değil. 4K yok (896×504 kaynak). QC'deki yüz dedektörü stilize yüzü bulamıyor → yüz kuralı plan düzeyinde garanti.
 

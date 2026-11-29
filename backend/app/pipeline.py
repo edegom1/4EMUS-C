@@ -165,6 +165,8 @@ def generate_scene(pid: str, n: int, stages: tuple[str, ...] = ("image", "video"
                 if st["video_provider"] == "local-cutout" and sc.get("actors"):
                     res = []
                     for a in sc["actors"]:
+                        if (p.get("engine") or {}).get("static_characters") and not a.get("prop"):
+                            a = {**a, "motion": "static", "x1": a.get("x0", .5)}     # user decision: characters stay still
                         pth = config.ROOT / "characters" / ("props" if a.get("prop") else a["id"]) / (a["id"] + ".png" if a.get("prop") else "body.png")
                         res.append({**a, "path": str(pth)})
                     vfx = {"actors": res, "bpm": (p["analysis"] or {}).get("bpm", 120), "shadow": str(config.ROOT / "characters" / "props" / "shadow.png")}
@@ -257,7 +259,8 @@ def split_scene(pid: str, n: int, at: float):
 
 # ---------- stage 4: render ----------
 def _lines_for(p: dict, a: float, b: float):
-    return [l for l in p["lyric_timing"] if l["start"] < b and l["end"] > a]
+    src = p.get("typography") or p["lyric_timing"]     # kinetic-typography events take precedence over plain subtitles
+    return [l for l in src if l["start"] < b and l["end"] > a]
 
 
 def run_render(pid: str, progress, formats=("youtube", "shorts", "promo"), preview: bool = False):

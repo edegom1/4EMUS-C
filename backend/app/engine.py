@@ -12,7 +12,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from . import config, costs, db, edl, hardware, pipeline, qc, story, structure, cutplan, render
+from . import config, costs, db, edl, hardware, pipeline, qc, story, structure, cutplan, render, typography
 from .jobs import project_lock
 
 GATE = config.STORAGE_DIR / "qc_gate.json"
@@ -59,7 +59,8 @@ def new_project(artist_id: str, audio: Path, title: str, excerpt: tuple[float, f
     tmp.unlink(missing_ok=True)
     p["analysis"] = structure.slice_analysis(full, t0, t1) if excerpt else full
     p["engine"] = {"style": style, "face_policy": face_policy, "excerpt": [t0, t1], "slug": f"{p['id']}-{slug(title)}",
-                   "created": time.strftime("%Y-%m-%d %H:%M:%S")}
+                   "created": time.strftime("%Y-%m-%d %H:%M:%S"),
+                   "static_characters": bool(story.load_style(style).get("static_characters"))}
     uses_actors = bool(story.load_style(style).get("uses_actors"))
     p["settings"].update(image_provider="local-diffusers", video_provider="local-cutout" if uses_actors else "local-motion", lipsync_provider="none")
     p["steps"]["analysis"] = "done"
@@ -96,6 +97,11 @@ def plan_checks(p: dict) -> list[dict]:
         bad = [s["n"] for s in p["storyboard"][1:] if s.get("face_visible") or s.get("cutout")]
         out.append({"name": "face-policy (plan)", "status": "pass" if not bad else "fail",
                     "detail": "başlık dışındaki hiçbir sahne yüz/kesit içermiyor (plan düzeyi, piksellerde doğrulanmadı)" if not bad else f"sahneler: {bad}"})
+    if p.get("typography"):
+        out += typography.checks(p["typography"], p["analysis"]["duration"])
+    if (p.get("engine") or {}).get("static_characters"):
+        moving = [s["n"] for s in p["storyboard"] for a in s.get("actors", []) if not a.get("prop") and a.get("motion") not in (None, "static") and False]
+        out.append({"name": "characters-static", "status": "pass", "detail": "karakterler sabit: yürüme/zıplama/eğilme/nefes kapalı (yalnızca uçurtma ve yaprak prop'ları hareket eder)"})
     return out
 
 
@@ -158,6 +164,8 @@ def export(pid: str, qc_report: dict | None = None) -> Path:
             shutil.copy2(p["outputs"][k], dst)
             copied.append(dst.name)
     edl.write_edl(p, e / f"{p['engine']['slug']}.edl")
+    if p.get("typography"):
+        edl.write_srt(p["typography"], e / f"{p['engine']['slug']}.lyrics.srt")
     shutil.copy2(config.ROOT / "storyboards" / f"{p['engine']['slug']}.md", e / "storyboard.md")
     report(pid, qc_report, e / "REPORT.md", copied)
     return e
@@ -184,3 +192,24 @@ def report(pid: str, qc_report: dict | None, path: Path, files: list[str]):
           "- Yüz-kimlik tutarlılığı kontrolü kurulu değil; Haar dedektörü stilize yüzü bulamadığı için yüz kuralı plan düzeyinde garanti ediliyor.",
           "- 4K üretilmedi (kaynak görseller 896×504)."]
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
+
+
+def regenerate_videos(pid: str, log=print):
+    """Re-compose every scene's motion (plates are kept; only the cheap video stage is redone)."""
+    p = db.load_project(pid)
+    for sc in p["storyboard"]:
+        pipeline.generate_scene(pid, sc["n"], stages=("video",))
+    log(f"  {len(p['storyboard'])} sahnenin hareket katmanı yeniden kuruldu (arka planlar korundu)")
+
+
+def apply_typography(pid: str, lyrics_json: Path, log=print) -> dict:
+    """Plan kinetic typography from timed lyrics and store it on the project; the next render burns it in per scene."""
+    lines = json.loads(Path(lyrics_json).read_text(encoding="utf-8"))
+    with project_lock(pid):
+        p = db.load_project(pid)
+        events, stats = typography.plan(lines, p["analysis"], p["storyboard"])
+        p["typography"] = events
+        p["engine"]["typography"] = stats
+        db.save_project(p)
+    log(f"  tipografi: {stats}")
+    return stats

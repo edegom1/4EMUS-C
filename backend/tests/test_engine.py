@@ -95,3 +95,40 @@ def test_cast_files_and_actor_motion():
     assert "W*" in x and "abs(sin" in y and "sin(" in ang
     x2, y2, a2 = LocalCutout._motion({"anchor": "center", "x0": .2, "x1": .7, "y0": .3}, 8.0, 120, 1920, 1080, 400)
     assert "H*(0.3" in y2
+
+
+def test_turkish_uppercase_is_correct():
+    from app import typography as ty
+    assert ty.tr_upper("iğdır ışık öğüt şiir çay") == "İĞDIR IŞIK ÖĞÜT ŞİİR ÇAY"
+    assert ty.clean("Edo Demir burada, tüm kapılar yerle bir…") == "EDO DEMİR BURADA, TÜM KAPILAR YERLE BİR"
+
+
+def test_typography_schedule_never_overlaps_and_respects_limits():
+    from app import typography as ty
+    lines = [{"start": 3.0 + i * 3.3, "end": 3.0 + i * 3.3 + 3.0, "text": t} for i, t in enumerate(
+        ["Sıfırdan başladım, her yer buz gibi soğuktu", "Kimseden merhamet beklemedim", "Şimdi sıra sizde", "Ama unutmayın"])]
+    ev = ty.schedule(lines, 30.0)
+    assert ev and all(a["end"] + ty.GAP <= b["start"] + 1e-6 for a, b in zip(ev, ev[1:]))
+    assert all(ty.MIN_ON - 0.4 <= e["end"] - e["start"] <= ty.MAX_ON + 1e-6 for e in ev)
+    assert ev[-1]["end"] <= 30.0 - 0.2 and all(e["text"] == ty.tr_upper(e["text"]) for e in ev)
+
+
+def test_typography_never_covers_a_face():
+    from app import typography as ty
+    a = _analysis(dur=60.0)
+    st = story.load_style("cartoon-street-story")
+    sb = story.build_storyboard({"artist": "edo-demir", "title": "T"}, st, cutplan.plan(a, st["cut_bars"]), a, "title-only")
+    for sc in sb[1:]:
+        boxes = ty.scene_boxes(sc)
+        for text in ("OYUN BENİM, KURAL BEN YAZDIM", "TÜM TABULAR YERLE BİR", "SİZ MASAL ANLATIRKEN"):
+            assert ty.place(text, boxes)["head_overlap_px"] == 0
+
+
+def test_kinetic_ass_continuation_has_no_new_fade_at_a_cut(tmp_path):
+    from app import render
+    ev = [{"start": 4.0, "end": 6.5, "text": "TEST", "kinetic": True, "pos": {"x": 960, "y": 300, "fs": 100, "lines": ["TEST"]}}]
+    a = tmp_path / "a.ass"; b = tmp_path / "b.ass"
+    render.make_kinetic_ass(ev, 3.0, 5.0, 1920, 1080, a)       # event starts inside this segment, continues past its end
+    render.make_kinetic_ass(ev, 5.0, 8.0, 1920, 1080, b)       # continuation segment: ends inside
+    ta, tb = a.read_text(), b.read_text()
+    assert "\\fad(260,0)" in ta and "\\fad(0,420)" in tb      # fade-in only where it starts, fade-out only where it ends

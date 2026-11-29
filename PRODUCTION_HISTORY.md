@@ -46,3 +46,9 @@ Kullanıcı 3 ekran görüntüsü verdi (stilize 3B kısa film). `storybook-3d-s
 İstek: şarkı çalarken arkada izlenecek, çizgi karakterli, şarkıdan bağımsız klip; dudak hareketi gerekmiyor.
 Yapılan: özgün kadro (Juno, Pip, Ollie + kırmızı uçurtma) SD1.5 ile üretilip bir kez kesildi (`characters/<id>/body.png`, proplar `characters/props/`); LocalCutout çok aktörlü hareket (yürü/zıpla/eğil/uç/nefes, vuruşa göre adım, gölge); `story.py` sıra modu; `templates/styles/cartoon-street-story.json` ("Uçurtma Günü"). 15 sn test (kapı) → tam şarkı (22 sahne, 176.08 sn) CLI ile üretildi; önizleme+1080p QC geçti (kesimlerin 21/21i vuruşa ±60 ms).
 Sınırlar: karakterler kesit animasyonu (kaymalı/zıplayan 2B), el-kol/yüz oyunculuğu yok; üç karakterin çizim stili birbirinden biraz farklı; yüz kuralı plan düzeyinde garanti (dedektör stilize yüzü bulamıyor); Edo yalnızca başlıkta.
+
+## Oturum 7 — kinetik tipografi + sabit karakterler
+İstek: karakterler sabit kalsın; şarkı sözleri BÜYÜK HARFLİ kinetik tipografi (ritme oturmuş, 1,5-3 sn, yumuşak solma, yüzleri kapatmadan).
+Yapılan: `typography.py` (Türkçe-doğru büyük harf, vokal/vuruşa oturtma, cümle bölme, çakışmasız süre planı, güvenli yerleşim), `render.make_kinetic_ass` (belirme/yavaş büyüme/fade/glow/gölge; sahne kesiminde titremesiz devam), `engine.apply_typography`, CLI `typography`, SRT dışa aktarımı, 5 yeni QC kontrolü + `characters-static`. Karakterler sabit (`static_characters`), yalnızca uçurtma/yaprak propları hareket eder.
+Doğrulama: süre 176.08/176.08, 4402 kare, siyah/donma yok, ses kaynağa göre korunmuş, kesimlerin 21/21i vuruşta, 69 söz olayı: çakışma yok, süre 1.17-3.0 sn, yüz çakışması 0; kareler gözle kontrol edildi (boşluk ve bitiş kareleri yazısız).
+Sınırlar: satır/cümle düzeyi zamanlama (kelime düzeyi değil), algısal senkron dinlenerek doğrulanamadı, 14/69 olay ≤76 px, sözlerde 15 şüpheli satır.

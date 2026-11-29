@@ -13,6 +13,8 @@ def main():
     ap = argparse.ArgumentParser(prog="engine")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("hardware")
+    t = sub.add_parser("typography", help="add kinetic typography to an existing project and re-render it")
+    t.add_argument("project"); t.add_argument("lyrics_json"); t.add_argument("--static-characters", action="store_true")
     for name in ("test-clip", "full-clip"):
         s = sub.add_parser(name)
         s.add_argument("artist"); s.add_argument("audio"); s.add_argument("title")
@@ -25,6 +27,17 @@ def main():
         print(hardware.to_markdown(hardware.analyze())); return
     from pathlib import Path
     from . import story
+    if a.cmd == "typography":
+        pid = a.project
+        if a.static_characters:
+            p = db.load_project(pid); p["engine"]["static_characters"] = True; db.save_project(p)
+            engine.regenerate_videos(pid)
+        engine.apply_typography(pid, Path(a.lyrics_json))
+        rep = engine.qc_loop(pid, preview=True)
+        if not rep["ok"]:
+            sys.exit("ÖNİZLEME QC GEÇEMEDİ; tam çözünürlük render edilmeyecek.\n" + json.dumps([c for c in rep["checks"] if c["status"] == "fail"], ensure_ascii=False, indent=1))
+        rep = engine.qc_loop(pid, preview=False)
+        print("dışa aktarım:", engine.export(pid, rep)); return
     style = a.style or story.load_artist_template(a.artist)["default_style"]
     if a.cmd == "full-clip" and not engine.gate_ok(a.artist, style):
         sys.exit("REDDEDİLDİ: bu sanatçı+stil için kalite kontrolünden geçmiş bir 15 sn test klibi yok. Önce `test-clip` çalıştırın.")

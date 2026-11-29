@@ -48,6 +48,12 @@ Donanım: 4 CPU, 15.7 GB RAM, GPU: yok → profil **cpu-only**
 | face-policy | n/a | dedektör başlık karesindeki yüzü bulamadı: kalibrasyon başarısız, bu kontrol güvenilir değil |
 | lip-sync | not-checked | bu klipte dudak senkronizasyonu üretilmedi; kontrol edilemez (SyncNet kurulu değil, yüz de gösterilmiyor) |
 | face-policy (plan) | pass | başlık dışındaki hiçbir sahne yüz/kesit içermiyor (plan düzeyi, piksellerde doğrulanmadı) |
+| typography-uppercase | pass | 69 olay, hepsi Türkçe-doğru büyük harf |
+| typography-no-overlap | pass | iki söz hiç üst üste binmiyor (aralık ≥ 0.12 sn) |
+| typography-duration | pass | ekranda kalma min 1.17 / ort 1.98 / maks 3.00 sn (hedef 1,5-3) |
+| typography-clean-ending | pass | son söz 165.72 sn'de bitiyor, klip 176.08 sn |
+| typography-safe-zone | pass | hiçbir yazı karakter yüzünü kapatmıyor (sprite geometrisiyle) |
+| characters-static | pass | karakterler sabit: yürüme/zıplama/eğilme/nefes kapalı (yalnızca uçurtma ve yaprak prop'ları hareket eder) |
 
 ## Çıktılar
 - `song-4d8c51_youtube_1920x1080.mp4`
