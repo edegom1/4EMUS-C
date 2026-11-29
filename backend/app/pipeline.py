@@ -148,14 +148,31 @@ def generate_scene(pid: str, n: int, stages: tuple[str, ...] = ("image", "video"
         try:
             if "image" in stages:
                 progress(10, f"Sahne {n}: görsel")
-                prov = providers.get(st["image_provider"])
-                sc["assets"]["image"] = str(prov.image(pid, sc["image_prompt"], refs, img, artist))
+                if sc.get("image_key") and lib.get(sc["image_key"]):  # story plate such as the cover art: fit, never regenerate
+                    sc["assets"]["image"] = str(providers.get("local-motion").image(pid, sc["image_prompt"], refs, img, artist))
+                elif st["image_provider"] == "local-diffusers":
+                    prov = providers.get("local-diffusers")
+                    sc["assets"]["image"] = str(prov.image(pid, sc.get("plate_prompt") or sc["location"], [], img, artist, seed=100 + n))
+                else:
+                    prov = providers.get(st["image_provider"])
+                    sc["assets"]["image"] = str(prov.image(pid, sc["image_prompt"], refs, img, artist))
                 sc["status"]["image"] = "done"
                 sc["used_references"] = [r.name for r in refs]
             if "video" in stages and sc["assets"].get("image"):
                 progress(40, f"Sahne {n}: video")
                 prov = providers.get(st["video_provider"])
-                sc["assets"]["video"] = str(prov.video(pid, sc["video_prompt"], Path(sc["assets"]["image"]), dur, vid, {}, artist))
+                vfx = {}
+                if st["video_provider"] == "local-cutout" and sc.get("cutout", True):
+                    cp = config.STORAGE_DIR / "artist-cutouts" / f"{p['artist']}.png"
+                    if not cp.exists():
+                        base = artist_refs(p["artist"])
+                        if not base:
+                            raise RuntimeError("Karakter kesiti için referans görsel yok")
+                        from .cutout import make_cutout
+                        make_cutout(base[0], cp)
+                    vfx = {"cutout": str(cp), "bpm": (p["analysis"] or {}).get("bpm", 120), "pos": sc.get("cutout_pos", 0.5),
+                           "scale": sc.get("cutout_scale", 0.78), "energy": sc["intensity"]}
+                sc["assets"]["video"] = str(prov.video(pid, sc["video_prompt"], Path(sc["assets"]["image"]), dur, vid, vfx, artist))
                 sc["status"]["video"] = "done"
             if "lipsync" in stages:
                 if not sc["sung"]:

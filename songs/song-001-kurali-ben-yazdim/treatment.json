@@ -44,13 +44,15 @@
     "grain": 0.5,
     "particles": true,
     "transition": "fade"
-   }
+   },
+   "cutout": false,
+   "cutout_pos": 0.5,
+   "cutout_scale": 0.78
   },
   {
    "start": 8,
    "end": 16,
    "title": "Sıfırdan",
-   "image": "edo",
    "beat": "Young Edo, hood up, alone in an abandoned snowy district at night, breath visible, the distant silhouette of the ruined throne above the roofs.",
    "location": "abandoned snowy district at night",
    "camera_angle": "medium, low angle",
@@ -61,13 +63,16 @@
    "fx": {
     "grade": "cool",
     "grain": 0.4
-   }
+   },
+   "plate": "abandoned snowy city district at night, ruined concrete buildings, falling snow, cold blue street lamps, empty street, volumetric fog",
+   "cutout": true,
+   "cutout_pos": 0.5,
+   "cutout_scale": 0.8
   },
   {
    "start": 16,
    "end": 26,
    "title": "Merhamet yok",
-   "image": "edo_face",
    "beat": "Through a bright window a warm party of well-dressed silhouettes tell fairy tales and laugh; Edo stays outside in the cold, watching, expecting no mercy.",
    "location": "dark street outside a glowing warm window",
    "camera_angle": "close-up on face, window reflected in eyes",
@@ -78,13 +83,16 @@
    "fx": {
     "grade": "cool",
     "grain": 0.4
-   }
+   },
+   "plate": "dark empty street at night, one brightly lit warm yellow window glowing in a ruined building, cold blue snowy night",
+   "cutout": true,
+   "cutout_pos": 0.3,
+   "cutout_scale": 0.95
   },
   {
    "start": 26,
    "end": 38,
    "title": "Plan",
-   "image": "edo",
    "beat": "Under a flickering street lamp Edo chalks plans and rules on a concrete wall; paper posters of the people who said he couldn't crumble to dust and are buried.",
    "location": "concrete wall under a flickering street lamp",
    "camera_angle": "medium, handheld",
@@ -95,13 +103,16 @@
    "fx": {
     "grade": "noir",
     "grain": 0.6
-   }
+   },
+   "plate": "gritty concrete wall covered with chalk drawings and scribbles under a flickering street lamp at night, alley",
+   "cutout": true,
+   "cutout_pos": 0.65,
+   "cutout_scale": 0.8
   },
   {
    "start": 38,
    "end": 50,
    "title": "Tırnaklarımla",
-   "image": "edo",
    "beat": "Edo climbs a slope of broken concrete, scraping the stone with his hands, step by step; far behind him city windows begin to light up.",
    "location": "rubble slope, city lights awakening behind",
    "camera_angle": "low-angle, dynamic",
@@ -113,13 +124,16 @@
     "grade": "film",
     "grain": 0.4,
     "speed": 1.0
-   }
+   },
+   "plate": "slope of broken concrete slabs and rubble at night, distant city lights starting to glow, rim light",
+   "cutout": true,
+   "cutout_pos": 0.5,
+   "cutout_scale": 0.82
   },
   {
    "start": 50,
    "end": 60,
    "title": "Sahne benim",
-   "image": "edo",
    "beat": "Inside a dark ruined hall stage spotlights snap on one by one as Edo steps into the light with the mic: the stage is entirely his.",
    "location": "dark ruined hall, spotlights igniting",
    "camera_angle": "wide then medium",
@@ -131,13 +145,16 @@
     "grade": "neon",
     "particles": true,
     "transition": "flash"
-   }
+   },
+   "plate": "dark ruined concert hall with strong spotlight beams cutting through haze, empty stage, volumetric light",
+   "cutout": true,
+   "cutout_pos": 0.5,
+   "cutout_scale": 0.85
   },
   {
    "start": 60,
    "end": 76,
    "title": "Nakarat 1 — kuralı yazdım",
-   "image": "edo",
    "beat": "CHORUS: a dust storm rolls through; on the wall Edo crosses out the old carved RULES and writes his own in chalk as he raps; the throne stands behind him.",
    "location": "wall of old rules in a dust storm, throne behind",
    "camera_angle": "low-angle wide / dynamic",
@@ -150,13 +167,16 @@
     "particles": true,
     "grain": 0.3,
     "transition": "flash"
-   }
+   },
+   "plate": "dust storm in a ruined plaza at night, a huge wall of old carved rules with chalk marks, orange and teal lighting",
+   "cutout": true,
+   "cutout_pos": 0.35,
+   "cutout_scale": 0.85
   },
   {
    "start": 76,
    "end": 92,
    "title": "Nakarat 1b — saygı",
-   "image": "edo",
    "beat": "Edo climbs the staircase to the throne; at every step the city lights switch on, and silhouettes in the dark bow down in respect.",
    "location": "stairs to the throne, crowd of silhouettes bowing",
    "camera_angle": "low-angle hero shots",
@@ -168,13 +188,16 @@
     "grade": "warm",
     "particles": true,
     "transition": "flash"
-   }
+   },
+   "plate": "stone staircase of broken concrete leading up to a throne silhouette at the top, city lights glowing below, strong backlight",
+   "cutout": true,
+   "cutout_pos": 0.5,
+   "cutout_scale": 0.8
   },
   {
    "start": 92,
    "end": 102,
    "title": "Parıltılı dünya",
-   "image": "edo",
    "beat": "CONTRAST: a glossy golden penthouse dream party seen through glass — mirrors, champagne, glitter — everything shiny and fake; Edo outside in the dark street, unimpressed.",
    "location": "glittering penthouse seen from a dark street",
    "camera_angle": "medium through-glass",
@@ -186,13 +209,16 @@
     "grade": "neon",
     "blur": 0,
     "grain": 0.2
-   }
+   },
+   "plate": "luxury penthouse party seen through glass at night, golden glitter bokeh, champagne, mirrors, glossy",
+   "cutout": true,
+   "cutout_pos": 0.75,
+   "cutout_scale": 0.85
   },
   {
    "start": 102,
    "end": 112,
    "title": "Gerçek / kurgu",
-   "image": "edo",
    "beat": "The glossy world cracks like a film set: cardboard walls fall to reveal lights and crew; Edo walks through the collapsing fake set into the real dark city.",
    "location": "collapsing fake film set, real city beyond",
    "camera_angle": "wide tracking",
@@ -205,13 +231,16 @@
     "particles": true,
     "grain": 0.5,
     "transition": "flash"
-   }
+   },
+   "plate": "collapsing fake movie set, cardboard walls falling, studio lights and scaffolding, dust",
+   "cutout": true,
+   "cutout_pos": 0.5,
+   "cutout_scale": 0.82
   },
   {
    "start": 112,
    "end": 124,
    "title": "Krallığım",
-   "image": "edo",
    "beat": "At dusk Edo stands halfway up the broken stairs above his dark city: 'this is my kingdom'. The camera orbits slowly as the city glows below.",
    "location": "broken stairs above the dark city at dusk",
    "camera_angle": "wide orbit",
@@ -222,13 +251,16 @@
    "fx": {
     "grade": "cool",
     "grain": 0.3
-   }
+   },
+   "plate": "broken stairs high above a dark city at dusk, blue hour, warm glowing city lights below, wide view",
+   "cutout": true,
+   "cutout_pos": 0.3,
+   "cutout_scale": 0.75
   },
   {
    "start": 124,
    "end": 142,
    "title": "Nakarat 2 — altın çatlaklar",
-   "image": "cover",
    "beat": "CHORUS PEAK: Edo raises his hand — the cracks of the shattered throne fill with molten gold, rubble lifts and reassembles into golden stairs; he performs in front of it.",
    "location": "throne repairing itself with golden cracks",
    "camera_angle": "epic wide to hero medium",
@@ -241,13 +273,16 @@
     "particles": true,
     "grain": 0.2,
     "transition": "flash"
-   }
+   },
+   "plate": "shattered stone throne with glowing molten gold cracks, golden veins of light, floating rubble, dark",
+   "cutout": true,
+   "cutout_pos": 0.2,
+   "cutout_scale": 0.85
   },
   {
    "start": 142,
    "end": 156,
    "title": "Nakarat 3 — saygı",
-   "image": "edo",
    "beat": "A huge crowd of silhouettes now faces him in the golden light; bursts of golden dust, final energy shots of the performance.",
    "location": "golden-lit plaza before the restored throne",
    "camera_angle": "drone-like wide",
@@ -259,13 +294,16 @@
     "grade": "warm",
     "particles": true,
     "transition": "flash"
-   }
+   },
+   "plate": "vast plaza at night lit by golden light, floating gold dust, huge crowd silhouettes seen from behind, epic wide",
+   "cutout": true,
+   "cutout_pos": 0.5,
+   "cutout_scale": 0.85
   },
   {
    "start": 156,
    "end": 164,
    "title": "Sözümü söyledim",
-   "image": "edo_face",
    "beat": "Silence after the storm: dust settles, Edo turns away from the throne and steps aside, a calm confident half-smile.",
    "location": "foot of the golden throne, dust settling",
    "camera_angle": "close-up",
@@ -276,7 +314,11 @@
    "fx": {
     "grade": "film",
     "grain": 0.3
-   }
+   },
+   "plate": "foot of a stone throne with golden cracks, dust settling in soft golden light, calm",
+   "cutout": true,
+   "cutout_pos": 0.7,
+   "cutout_scale": 0.95
   },
   {
    "start": 164,
@@ -294,7 +336,10 @@
     "grade": "warm",
     "particles": true,
     "transition": "fade"
-   }
+   },
+   "cutout": false,
+   "cutout_pos": 0.5,
+   "cutout_scale": 0.78
   },
   {
    "start": 172,
@@ -311,7 +356,10 @@
     "grain": 0.4,
     "particles": true,
     "transition": "fade"
-   }
+   },
+   "cutout": false,
+   "cutout_pos": 0.5,
+   "cutout_scale": 0.78
   }
  ]
 }

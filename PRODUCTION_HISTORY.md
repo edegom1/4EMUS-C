@@ -26,3 +26,9 @@ Replicate, Anthropic yönetmen, YouTube yükleme, S3/R2 yansıtma, faster-whispe
 - Stüdyoya eklendi: perde bazlı elle yazılmış senaryo (`acts`), sahne başına kaynak görsel ve efekt, kare/portre görselleri kırpmadan sığdırma, kısa kuyruk sahneyi birleştirme, `scripts/import_song.py`.
 - Taslak render (23 sahne): süreler şarkıyla uyumlu (176.08 sn). **Sadece 2 sabit görsel + kamera hareketi → hikâye görselleştirilmedi.** Gerçek sahne görselleri/animasyon için üretim sağlayıcısı + onaylı bütçe gerekiyor.
 - Düzeltilen sorunlar: film grain yüzünden 1.5 GB çıkan dosya (CRF 22, grain azaltıldı), zoom'un kapak başlığını kesmesi (max zoom 1.12).
+
+## Oturum 2b — v2 taslak (ücretsiz, CPU)
+- Kurulanlar: torch, diffusers, transformers, peft, rembg, anime-seg ONNX (kapsülde; repoda değil).
+- Yeni sağlayıcılar: `local-diffusers` (SD1.5+LCM arka plan, ~25 sn/görsel) ve `local-cutout` (Edo kesiti + paralaks + BPM'e vuran hareket).
+- 23 sahne üretildi (~11 dk) ve render edildi (~5 dk): 1920x1080 (85 MB), Shorts, tanıtım; video/ses süresi şarkıyla uyumlu.
+- **Sınırlar:** karakter aynı pozda 2B kesit; DUDAK SENKRONİZASYONU YOK; bazı arka planlar istemle örtüşmüyor (boş sahne, doku); tahtlı kareler yalnızca kapak görselinde.

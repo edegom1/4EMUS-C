@@ -191,7 +191,8 @@ def build_storyboard(project: dict, artist: dict, analysis: dict, treatment: dic
             "character": artist["id"], "act": (act or {}).get("title", ""), "beat": beat, "location": loc, "camera_angle": cam_angle, "camera_motion": cam_move,
             "character_motion": gest, "expression": expr, "lighting": light, "lyric": lyric, "sung": sung,
             "image_prompt": img, "video_prompt": vid,
-            "image_key": image_key,
+            "image_key": image_key, "plate_prompt": (act or {}).get("plate", ""), "cutout": (act or {}).get("cutout", True),
+            "cutout_pos": (act or {}).get("cutout_pos", 0.5), "cutout_scale": (act or {}).get("cutout_scale", 0.78),
             "effects": {"zoom": 1.0, "blur": 0, "grain": 0.0, "speed": 1.0, "grade": "none", "transition": "fade", **fx_over},
             "status": {"image": "none", "video": "none", "lipsync": "none", "clip": "none"}, "assets": {}, "version": 1,
         })

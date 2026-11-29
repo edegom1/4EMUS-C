@@ -16,3 +16,13 @@ Lisans metinleri 2026-11-29'da `raw.githubusercontent.com` üzerinden okundu (il
 
 ## Ücretli servisler
 Replicate üzerinden çalışan her modelin kendi lisansı vardır (ticari izin dahil). Bir model seçmeden önce model sayfasındaki lisansı oku; `REPLICATE_*_MODEL` bilerek boş/yapılandırılabilir bırakıldı.
+
+## Eklenenler (2026-11-29, HF etiketleri ve GitHub dosyalarından okundu)
+| Bileşen | Okunan lisans | Not |
+|---|---|---|
+| Stable Diffusion 1.5 | CreativeML OpenRAIL-M | Ticari kullanım serbest; kullanım kısıtlarına (zararlı içerik vb.) uymak şart. Üretilen görsellerin sorumluluğu kullanıcıda. |
+| LCM-LoRA (SD1.5) | HF etiketi doğrulanmadı | Kullanmadan önce model kartındaki lisansı oku. |
+| anime-seg | Apache-2.0 | Serbest. |
+| Wav2Lip (açık kaynak) | Yalnızca araştırma/akademik/kişisel | **Ticari klipte kullanma.** |
+| Wan2.1, LTX-Video kodu, AnimateDiff | Apache-2.0 | Model ağırlıkları ayrı lisanslı olabilir (LTX: OpenRAIL-M). |
+| SDXL-Turbo | "other" | Belirsiz, kullanılmadı. |
