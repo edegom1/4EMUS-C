@@ -1,0 +1,317 @@
+{
+ "mode": "hand-written",
+ "story": "KURALI BEN YAZDIM — 'Taht' hikâyesi. Klip albüm kapağındaki yıkık taht görseliyle açılır ve yine onunla kapanır. Edo hiçbir şeyi olmayan bir mahallede, sıcak pencerelerin ardında masal anlatan 'parıltılı' insanların dışında kalmış biridir. Merhamet beklemez; duvara tebeşirle kendi planlarını ve kurallarını yazar, enkazdan kendi eliyle tırmanır, sahneyi ışık ışık yakar. Nakarat: eski KURALLAR duvarını çizip yenisini yazar; her basamakta şehir ışıkları yanar, karanlıktaki siluetler saygıyla eğilir. İkinci kıtada gösterişli, parlak dünya bir film seti gibi çatlayıp çöker: 'ben gerçeğim, siz kurgusunuz'. Zirve nakaratta tahtın çatlakları altınla dolar (kırık, onarılınca daha değerli). Final sürprizi: Edo tahta oturmaz — kenara çekilip boş tahtı kameraya, yani izleyiciye gösterir: 'Sözümü söyledim, şimdi sıra sizde.' Kamera tahtın bakış açısına girer ve klip, kapaktaki altın tahtla biter.",
+ "motifs": [
+  "throne",
+  "rules",
+  "rubble",
+  "gold cracks",
+  "fake vs real"
+ ],
+ "locations": [
+  "ruined stone throne on rubble stairs (cover art)",
+  "abandoned snowy district at night",
+  "dark street outside a glowing warm window",
+  "concrete wall under a flickering street lamp",
+  "rubble slope, city lights awakening behind",
+  "dark ruined hall, spotlights igniting",
+  "wall of old rules in a dust storm, throne behind",
+  "stairs to the throne, crowd of silhouettes bowing",
+  "glittering penthouse seen from a dark street",
+  "collapsing fake film set, real city beyond",
+  "broken stairs above the dark city at dusk",
+  "throne repairing itself with golden cracks",
+  "golden-lit plaza before the restored throne",
+  "foot of the golden throne, dust settling",
+  "the restored throne, empty seat facing the camera",
+  "restored golden throne (cover art, completed)"
+ ],
+ "seed": 1,
+ "lead": "throne",
+ "acts": [
+  {
+   "start": 0,
+   "end": 8,
+   "title": "Taht",
+   "image": "cover",
+   "beat": "OPENING: the album-cover image comes alive — a shattered stone throne on a staircase of broken concrete slabs, dust drifting in cold light, title 'KURALI BEN YAZDIM'.",
+   "location": "ruined stone throne on rubble stairs (cover art)",
+   "camera_angle": "wide, symmetrical",
+   "camera_motion": "slow push-in",
+   "lighting": "cold monochrome shaft of light",
+   "fx": {
+    "grade": "noir",
+    "grain": 0.5,
+    "particles": true,
+    "transition": "fade"
+   }
+  },
+  {
+   "start": 8,
+   "end": 16,
+   "title": "Sıfırdan",
+   "image": "edo",
+   "beat": "Young Edo, hood up, alone in an abandoned snowy district at night, breath visible, the distant silhouette of the ruined throne above the roofs.",
+   "location": "abandoned snowy district at night",
+   "camera_angle": "medium, low angle",
+   "camera_motion": "slow tracking behind him",
+   "expression": "cold, determined, nothing to lose",
+   "action": "walks alone, hands in pockets, rapping under his breath",
+   "lighting": "cold blue street light",
+   "fx": {
+    "grade": "cool",
+    "grain": 0.4
+   }
+  },
+  {
+   "start": 16,
+   "end": 26,
+   "title": "Merhamet yok",
+   "image": "edo_face",
+   "beat": "Through a bright window a warm party of well-dressed silhouettes tell fairy tales and laugh; Edo stays outside in the cold, watching, expecting no mercy.",
+   "location": "dark street outside a glowing warm window",
+   "camera_angle": "close-up on face, window reflected in eyes",
+   "camera_motion": "slow dolly sideways",
+   "expression": "stoic, wounded pride",
+   "action": "stands motionless, jaw tight",
+   "lighting": "warm window light on cold blue night",
+   "fx": {
+    "grade": "cool",
+    "grain": 0.4
+   }
+  },
+  {
+   "start": 26,
+   "end": 38,
+   "title": "Plan",
+   "image": "edo",
+   "beat": "Under a flickering street lamp Edo chalks plans and rules on a concrete wall; paper posters of the people who said he couldn't crumble to dust and are buried.",
+   "location": "concrete wall under a flickering street lamp",
+   "camera_angle": "medium, handheld",
+   "camera_motion": "gentle tracking along the wall",
+   "expression": "focused, eyes clear",
+   "action": "writes in chalk, then turns and raps to camera",
+   "lighting": "flickering sodium lamp",
+   "fx": {
+    "grade": "noir",
+    "grain": 0.6
+   }
+  },
+  {
+   "start": 38,
+   "end": 50,
+   "title": "Tırnaklarımla",
+   "image": "edo",
+   "beat": "Edo climbs a slope of broken concrete, scraping the stone with his hands, step by step; far behind him city windows begin to light up.",
+   "location": "rubble slope, city lights awakening behind",
+   "camera_angle": "low-angle, dynamic",
+   "camera_motion": "handheld follow, push-in",
+   "expression": "fierce, relentless",
+   "action": "climbs, then punches the air while rapping",
+   "lighting": "rising warm rim light from behind",
+   "fx": {
+    "grade": "film",
+    "grain": 0.4,
+    "speed": 1.0
+   }
+  },
+  {
+   "start": 50,
+   "end": 60,
+   "title": "Sahne benim",
+   "image": "edo",
+   "beat": "Inside a dark ruined hall stage spotlights snap on one by one as Edo steps into the light with the mic: the stage is entirely his.",
+   "location": "dark ruined hall, spotlights igniting",
+   "camera_angle": "wide then medium",
+   "camera_motion": "fast push-in on each light cue",
+   "expression": "confident, challenging smirk",
+   "action": "steps to center stage, points at the camera",
+   "lighting": "hard spotlights, volumetric haze",
+   "fx": {
+    "grade": "neon",
+    "particles": true,
+    "transition": "flash"
+   }
+  },
+  {
+   "start": 60,
+   "end": 76,
+   "title": "Nakarat 1 — kuralı yazdım",
+   "image": "edo",
+   "beat": "CHORUS: a dust storm rolls through; on the wall Edo crosses out the old carved RULES and writes his own in chalk as he raps; the throne stands behind him.",
+   "location": "wall of old rules in a dust storm, throne behind",
+   "camera_angle": "low-angle wide / dynamic",
+   "camera_motion": "orbit and fast push-in",
+   "expression": "powerful, passionate singing face",
+   "action": "full-body performance, arms wide, chalk in hand",
+   "lighting": "high-contrast dramatic spotlights, lens flares",
+   "fx": {
+    "grade": "warm",
+    "particles": true,
+    "grain": 0.3,
+    "transition": "flash"
+   }
+  },
+  {
+   "start": 76,
+   "end": 92,
+   "title": "Nakarat 1b — saygı",
+   "image": "edo",
+   "beat": "Edo climbs the staircase to the throne; at every step the city lights switch on, and silhouettes in the dark bow down in respect.",
+   "location": "stairs to the throne, crowd of silhouettes bowing",
+   "camera_angle": "low-angle hero shots",
+   "camera_motion": "crane up following the climb",
+   "expression": "commanding, proud",
+   "action": "climbs, points to the crowd, fist to chest",
+   "lighting": "warm lights igniting in sequence, backlit",
+   "fx": {
+    "grade": "warm",
+    "particles": true,
+    "transition": "flash"
+   }
+  },
+  {
+   "start": 92,
+   "end": 102,
+   "title": "Parıltılı dünya",
+   "image": "edo",
+   "beat": "CONTRAST: a glossy golden penthouse dream party seen through glass — mirrors, champagne, glitter — everything shiny and fake; Edo outside in the dark street, unimpressed.",
+   "location": "glittering penthouse seen from a dark street",
+   "camera_angle": "medium through-glass",
+   "camera_motion": "slow dolly with shallow depth of field",
+   "expression": "cold, knowing",
+   "action": "shakes head slightly, walks away from the glass",
+   "lighting": "gold glitter bokeh vs dark street",
+   "fx": {
+    "grade": "neon",
+    "blur": 0,
+    "grain": 0.2
+   }
+  },
+  {
+   "start": 102,
+   "end": 112,
+   "title": "Gerçek / kurgu",
+   "image": "edo",
+   "beat": "The glossy world cracks like a film set: cardboard walls fall to reveal lights and crew; Edo walks through the collapsing fake set into the real dark city.",
+   "location": "collapsing fake film set, real city beyond",
+   "camera_angle": "wide tracking",
+   "camera_motion": "follow, debris flying past",
+   "expression": "steady, proud, 'I am real'",
+   "action": "walks through falling set pieces, raps to camera",
+   "lighting": "work lights and dust",
+   "fx": {
+    "grade": "film",
+    "particles": true,
+    "grain": 0.5,
+    "transition": "flash"
+   }
+  },
+  {
+   "start": 112,
+   "end": 124,
+   "title": "Krallığım",
+   "image": "edo",
+   "beat": "At dusk Edo stands halfway up the broken stairs above his dark city: 'this is my kingdom'. The camera orbits slowly as the city glows below.",
+   "location": "broken stairs above the dark city at dusk",
+   "camera_angle": "wide orbit",
+   "camera_motion": "slow orbit with pull-back",
+   "expression": "calm power",
+   "action": "arms open, looks over the city",
+   "lighting": "blue-hour dusk, warm city glow below",
+   "fx": {
+    "grade": "cool",
+    "grain": 0.3
+   }
+  },
+  {
+   "start": 124,
+   "end": 142,
+   "title": "Nakarat 2 — altın çatlaklar",
+   "image": "cover",
+   "beat": "CHORUS PEAK: Edo raises his hand — the cracks of the shattered throne fill with molten gold, rubble lifts and reassembles into golden stairs; he performs in front of it.",
+   "location": "throne repairing itself with golden cracks",
+   "camera_angle": "epic wide to hero medium",
+   "camera_motion": "orbit and fast push-in",
+   "expression": "powerful, passionate singing face",
+   "action": "full-body performance, raised arm",
+   "lighting": "golden glow, lens flares",
+   "fx": {
+    "grade": "warm",
+    "particles": true,
+    "grain": 0.2,
+    "transition": "flash"
+   }
+  },
+  {
+   "start": 142,
+   "end": 156,
+   "title": "Nakarat 3 — saygı",
+   "image": "edo",
+   "beat": "A huge crowd of silhouettes now faces him in the golden light; bursts of golden dust, final energy shots of the performance.",
+   "location": "golden-lit plaza before the restored throne",
+   "camera_angle": "drone-like wide",
+   "camera_motion": "rising crane then push-in",
+   "expression": "triumphant",
+   "action": "performs to the crowd, fists raised",
+   "lighting": "golden backlight, floating gold dust",
+   "fx": {
+    "grade": "warm",
+    "particles": true,
+    "transition": "flash"
+   }
+  },
+  {
+   "start": 156,
+   "end": 164,
+   "title": "Sözümü söyledim",
+   "image": "edo_face",
+   "beat": "Silence after the storm: dust settles, Edo turns away from the throne and steps aside, a calm confident half-smile.",
+   "location": "foot of the golden throne, dust settling",
+   "camera_angle": "close-up",
+   "camera_motion": "slow push-in",
+   "expression": "calm, confident half-smile",
+   "action": "steps aside, exhales",
+   "lighting": "soft golden rim light",
+   "fx": {
+    "grade": "film",
+    "grain": 0.3
+   }
+  },
+  {
+   "start": 164,
+   "end": 172,
+   "title": "Sıra sizde",
+   "image": "cover",
+   "beat": "TWIST: Edo gestures to the empty throne toward the camera — 'your turn'. The camera moves into the throne's point of view, the seat waiting for the viewer.",
+   "location": "the restored throne, empty seat facing the camera",
+   "camera_angle": "POV toward the throne",
+   "camera_motion": "slow push-in to the seat",
+   "expression": "inviting, knowing",
+   "action": "extends open hand toward the viewer",
+   "lighting": "golden shaft of light",
+   "fx": {
+    "grade": "warm",
+    "particles": true,
+    "transition": "fade"
+   }
+  },
+  {
+   "start": 172,
+   "end": 177,
+   "title": "Final kartı",
+   "image": "cover",
+   "beat": "Closing title card on the restored throne: KURALI BEN YAZDIM.",
+   "location": "restored golden throne (cover art, completed)",
+   "camera_angle": "wide, symmetrical",
+   "camera_motion": "slow pull-back",
+   "lighting": "gold on black",
+   "fx": {
+    "grade": "warm",
+    "grain": 0.4,
+    "particles": true,
+    "transition": "fade"
+   }
+  }
+ ]
+}

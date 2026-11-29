@@ -73,7 +73,10 @@ def run_analysis(pid: str, progress, transcribe: bool = False):
         a = an.analyze(Path(p["audio"]))
         progress(70, "Söz zamanlaması...")
         timing = []
-        if transcribe and not p["lyrics"].strip():
+        if p.get("lyric_timing_manual"):
+            timing = p["lyric_timing_manual"]
+            a["confidence_notes"].append("Söz zamanlaması Whisper zaman damgalarından alındı; metin elle düzeltildi, bazı satırlar şüpheli (UNCERTAIN_LINES.md).")
+        elif transcribe and not p["lyrics"].strip():
             segs = an.transcribe(Path(p["audio"]))
             if segs is None:
                 a["confidence_notes"].append("Otomatik transkripsiyon istendi ama faster-whisper kurulu değil; şarkı sözünü elle girin.")
@@ -97,7 +100,7 @@ def run_storyboard(pid: str, progress):
             raise RuntimeError("Önce şarkı analizi gerekli")
         artist = artists()[p["artist"]]
         progress(20, "Senaryo yazılıyor...")
-        p["treatment"] = director.build_treatment(p, artist, p["analysis"], p["settings"]["use_llm_director"])
+        p["treatment"] = p.get("custom_treatment") or director.build_treatment(p, artist, p["analysis"], p["settings"]["use_llm_director"])
         progress(60, "Storyboard çıkarılıyor...")
         p["storyboard"] = director.build_storyboard(p, artist, p["analysis"], p["treatment"])
         p["steps"]["storyboard"] = "done"
@@ -131,6 +134,9 @@ def generate_scene(pid: str, n: int, stages: tuple[str, ...] = ("image", "video"
         img, vid, lip = sd / f"s{n:03d}_image.png", sd / f"s{n:03d}_video.mp4", sd / f"s{n:03d}_lipsync.mp4"
         dur = sc["end"] - sc["start"]
         refs = artist_refs(p["artist"])
+        lib = p.get("library", {})
+        if sc.get("image_key") and lib.get(sc["image_key"]):
+            refs = [Path(lib[sc["image_key"]])]  # story-specific plate (cover art, close-up ...)
         sc["version"] += 1
         sc["error"] = None
 

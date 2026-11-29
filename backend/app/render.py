@@ -103,7 +103,7 @@ def render_segment(clip: Path, frames: int, fx: dict, lines: list[dict], scene_s
     if g:
         chain.append(g)
     if grain > 0:
-        chain.append(f"noise=alls={int(grain * 40)}:allf=t")
+        chain.append(f"noise=alls={int(grain * 12)}:allf=t")
     tr = fx.get("transition", "fade")
     if tr == "fade":
         chain.append("fade=t=in:st=0:d=0.4")
@@ -124,7 +124,7 @@ def render_segment(clip: Path, frames: int, fx: dict, lines: list[dict], scene_s
         last = "v2"
     fc += f";[{last}]format=yuv420p[vout]"
     run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", fc, "-map", "[vout]", "-frames:v", str(frames),
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-g", "50", "-keyint_min", "50", "-sc_threshold", "0",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-g", "50", "-keyint_min", "50", "-sc_threshold", "0",
          "-pix_fmt", "yuv420p", "-r", str(FPS), "-an", str(out)])
     return out, True
 

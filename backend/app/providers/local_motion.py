@@ -15,10 +15,10 @@ from pathlib import Path
 from .base import Provider, ProviderInfo, ProviderUnavailable
 
 MOTIONS = {  # camera_motion keyword -> zoompan expressions (z, x, y)
-    "push": ("min(zoom+{dz},1.35)", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"),
-    "pull": ("if(eq(on,1),1.35,max(zoom-{dz},1.0))", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"),
-    "orbit": ("1.2", "(iw-iw/zoom)*(0.5+0.45*sin(on/{fps}/2))", "ih/2-(ih/zoom/2)"),
-    "track": ("1.2", "(iw-iw/zoom)*on/{frames}", "ih/2-(ih/zoom/2)"),
+    "push": ("min(zoom+{dz},1.12)", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"),
+    "pull": ("if(eq(on,1),1.12,max(zoom-{dz},1.0))", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"),
+    "orbit": ("1.08", "(iw-iw/zoom)*(0.5+0.45*sin(on/{fps}/2))", "ih/2-(ih/zoom/2)"),
+    "track": ("1.08", "(iw-iw/zoom)*on/{frames}", "ih/2-(ih/zoom/2)"),
 }
 FPS = 25
 
@@ -42,8 +42,9 @@ class LocalMotion(Provider):
     def image(self, project_id, prompt, refs, out, artist):
         out.parent.mkdir(parents=True, exist_ok=True)
         if refs:
-            _run(["ffmpeg", "-y", "-v", "error", "-i", str(refs[0]), "-vf",
-                  "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080", "-frames:v", "1", str(out)])
+            fc = ("[0:v]split[a][b];[a]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,boxblur=40:5,eq=brightness=-0.15[bg];"
+                  "[b]scale=-2:1080:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2")
+            _run(["ffmpeg", "-y", "-v", "error", "-i", str(refs[0]), "-filter_complex", fc, "-frames:v", "1", str(out)])
             return out
         c = artist["palette"][0].lstrip("#")
         c2 = artist["palette"][1].lstrip("#")
@@ -64,7 +65,7 @@ class LocalMotion(Provider):
                 break
         frames = max(2, int(seconds * FPS))
         z, x, y = MOTIONS[key]
-        z = z.format(dz=0.35 / frames, fps=FPS, frames=frames)
+        z = z.format(dz=0.12 / frames, fps=FPS, frames=frames)
         x = x.format(fps=FPS, frames=frames)
         zoom = float(fx.get("zoom", 1.0))
         vf = f"scale=2400:-1,zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s=1920x1080:fps={FPS}"

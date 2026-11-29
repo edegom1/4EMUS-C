@@ -93,6 +93,9 @@ def make_scenes(analysis: dict, target_len=(5.0, 10.0)) -> list[tuple[float, flo
             i0, i1 = int(x), min(int(y) + 1, len(inten))
             avg = sum(inten[i0:i1]) / max(1, i1 - i0)
             out.append((round(x, 2), round(y, 2), s["label"], avg))
+    while len(out) > 1 and out[-1][1] - out[-1][0] < target_len[0]:  # absorb a too-short tail scene
+        a, _, l, v = out[-2]
+        out[-2:] = [(a, out[-1][1], l, (v + out[-1][3]) / 2)]
     if out:  # make contiguous and exactly cover the song
         fixed = [(0.0 if i == 0 else out[i - 1][1], e, l, v) for i, (_, e, l, v) in enumerate(out)]
         fixed[-1] = (fixed[-1][0], dur, fixed[-1][2], fixed[-1][3])
@@ -152,26 +155,44 @@ def build_storyboard(project: dict, artist: dict, analysis: dict, treatment: dic
     seed = treatment.get("seed", 0)
     desc = character_descriptor(artist)
     sb = []
+    acts = treatment.get("acts") or []
+
+    def act_for(t):
+        return next((x for x in acts if x["start"] <= t < x["end"]), None)
+
     for i, (a, b, label, v) in enumerate(scenes):
+        act = act_for((a + b) / 2)
         loc = locs[(seed + (i if label != "chorus" else 0) + (len(label) if label == "chorus" else 0)) % len(locs)]
         # choruses alternate between 2 performance locations so they feel related but not identical
         if label == "chorus":
             loc = locs[(seed + (i % 2)) % len(locs)]
         cam_angle, cam_move = CAMERA[label]
         expr, gest, light = _pick(EXPR, v), _pick(GESTURE, v), LIGHT[label]
+        beat = ""
+        fx_over, image_key = {}, None
+        if act:
+            fx_over, image_key = act.get("fx", {}), act.get("image")  # a hand-written/LLM story overrides the generic template for this stretch
+            loc = act.get("location", loc)
+            beat = act.get("beat", "")
+            expr = act.get("expression", expr)
+            gest = act.get("action", gest)
+            light = act.get("lighting", light)
+            cam_angle = act.get("camera_angle", cam_angle)
+            cam_move = act.get("camera_motion", cam_move)
         lyric = _lyric_for(lines, a, b)
         sung = bool(lyric)
         action = f"singing: '{lyric[:90]}'" if sung else "instrumental moment, expressive performance without lyrics"
         img = (f"{desc}. Location: {loc}. Camera: {cam_angle}. Lighting: {light}. Expression: {expr}. "
                f"Stylized animated music-video frame, consistent character design, cinematic, 16:9, no text, fully fictional character.")
-        vid = (f"{artist['name']} {action}. Body: {gest}. Face: {expr}. Camera movement: {cam_move}. "
+        vid = (f"{beat + ' ' if beat else ''}{artist['name']} {action}. Body: {gest}. Face: {expr}. Camera movement: {cam_move}. "
                f"{b - a:.0f}s shot, character identity stays identical to reference image.")
         sb.append({
             "n": i + 1, "start": a, "end": b, "section": label, "intensity": round(v, 2),
-            "character": artist["id"], "location": loc, "camera_angle": cam_angle, "camera_motion": cam_move,
+            "character": artist["id"], "act": (act or {}).get("title", ""), "beat": beat, "location": loc, "camera_angle": cam_angle, "camera_motion": cam_move,
             "character_motion": gest, "expression": expr, "lighting": light, "lyric": lyric, "sung": sung,
             "image_prompt": img, "video_prompt": vid,
-            "effects": {"zoom": 1.0, "blur": 0, "grain": 0.0, "speed": 1.0, "grade": "none", "transition": "fade"},
+            "image_key": image_key,
+            "effects": {"zoom": 1.0, "blur": 0, "grain": 0.0, "speed": 1.0, "grade": "none", "transition": "fade", **fx_over},
             "status": {"image": "none", "video": "none", "lipsync": "none", "clip": "none"}, "assets": {}, "version": 1,
         })
     return sb

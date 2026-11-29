@@ -18,3 +18,11 @@
 
 ### Test EDİLMEDİ
 Replicate, Anthropic yönetmen, YouTube yükleme, S3/R2 yansıtma, faster-whisper transkripsiyon, gerçek şarkı/gerçek referans görselle kalite, dudak senkronizasyonu (hiçbir sağlayıcı kurulu değil).
+
+## Oturum 2 — song-001 "Kuralı Ben Yazdım" (EDO DEMİR, rap, 176 sn, ~117 BPM)
+- Kaynak: kullanıcının yüklediği video (sadece kapak görseli + ses). Ses WAV'a çıkarıldı (git dışı).
+- Söz: faster-whisper `medium` ile çıkarıldı (small eksik/hatalıydı), metin elle düzeltildi; 15 satır şüpheli → `songs/song-001-kurali-ben-yazdim/UNCERTAIN_LINES.md`.
+- Hikâye: `treatment.json` (16 perde, "Taht" konsepti; kapakla açılıp kapanır, final: "sıra sizde").
+- Stüdyoya eklendi: perde bazlı elle yazılmış senaryo (`acts`), sahne başına kaynak görsel ve efekt, kare/portre görselleri kırpmadan sığdırma, kısa kuyruk sahneyi birleştirme, `scripts/import_song.py`.
+- Taslak render (23 sahne): süreler şarkıyla uyumlu (176.08 sn). **Sadece 2 sabit görsel + kamera hareketi → hikâye görselleştirilmedi.** Gerçek sahne görselleri/animasyon için üretim sağlayıcısı + onaylı bütçe gerekiyor.
+- Düzeltilen sorunlar: film grain yüzünden 1.5 GB çıkan dosya (CRF 22, grain azaltıldı), zoom'un kapak başlığını kesmesi (max zoom 1.12).
